@@ -75,6 +75,7 @@ export function AppHeader() {
           <DropdownMenuLabel>Language</DropdownMenuLabel>
           <DropdownMenuItem>English</DropdownMenuItem>
           <DropdownMenuItem>മലയാളം (Malayalam)</DropdownMenuItem>
+          <DropdownMenuItem>தமிழ் (Tamil)</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
