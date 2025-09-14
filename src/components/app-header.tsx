@@ -1,0 +1,111 @@
+'use client';
+
+import {
+  Bell,
+  Languages,
+  LogOut,
+  PanelLeft,
+  Settings,
+  User,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import { sampleUser } from '@/lib/data';
+
+import { AppSidebarNav } from './app-sidebar-nav';
+
+const getPageTitle = (pathname: string) => {
+  const segment = pathname.split('/').pop();
+  if (!segment) return 'Dashboard';
+  return segment.charAt(0).toUpperCase() + segment.slice(1).replace('-', ' ');
+};
+
+export function AppHeader() {
+  const pathname = usePathname();
+  const pageTitle = getPageTitle(pathname);
+
+  return (
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button size="icon" variant="outline" className="sm:hidden">
+            <PanelLeft className="h-5 w-5" />
+            <span className="sr-only">Toggle Menu</span>
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="sm:max-w-xs">
+          <AppSidebarNav />
+        </SheetContent>
+      </Sheet>
+      
+      <div className="flex-1">
+        <h1 className="text-xl font-semibold">{pageTitle}</h1>
+      </div>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" size="icon">
+            <Languages className="h-5 w-5" />
+            <span className="sr-only">Change language</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>Language</DropdownMenuLabel>
+          <DropdownMenuItem>English</DropdownMenuItem>
+          <DropdownMenuItem>മലയാളം (Malayalam)</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <Button variant="outline" size="icon">
+        <Bell className="h-5 w-5" />
+        <span className="sr-only">Notifications</span>
+      </Button>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
+            <Avatar>
+              <AvatarImage src={sampleUser.avatarUrl} alt={sampleUser.name} data-ai-hint="person portrait" />
+              <AvatarFallback>{sampleUser.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>
+            <User className="mr-2 h-4 w-4" />
+            Profile
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Settings className="mr-2 h-4 w-4" />
+            Settings
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+             <Link href="/">
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </header>
+  );
+}

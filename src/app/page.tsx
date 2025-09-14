@@ -1,3 +1,57 @@
-export default function Home() {
-  return <></>;
+import { Fingerprint, HeartPulse } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+export default function LoginPage() {
+  return (
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
+      <div className="mb-8 flex items-center gap-3 text-foreground">
+        <div className="rounded-full bg-primary p-3">
+          <HeartPulse className="h-8 w-8 text-primary-foreground" />
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight">CareCloud Passport</h1>
+      </div>
+      <Card className="w-full max-w-sm shadow-lg">
+        <CardHeader className="text-center">
+          <CardTitle className="text-2xl">Welcome Back</CardTitle>
+          <CardDescription>Sign in to access your digital health passport.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4">
+          <div className="grid gap-2">
+            <Label htmlFor="id">User ID</Label>
+            <Input id="id" type="text" placeholder="e.g. Passport or Aadhaar No." required />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="password">Password</Label>
+            <Input id="password" type="password" required />
+          </div>
+          <div className="relative my-2">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground">Or</span>
+            </div>
+          </div>
+          <Link href="/dashboard" className="w-full">
+            <Button variant="outline" className="w-full">
+              <Fingerprint className="mr-2 h-4 w-4" />
+              Sign in with Biometrics
+            </Button>
+          </Link>
+        </CardContent>
+        <CardFooter className="flex flex-col gap-4">
+          <Link href="/dashboard" className="w-full">
+            <Button className="w-full">Sign In</Button>
+          </Link>
+          <p className="text-center text-xs text-muted-foreground">
+            Don&apos;t have an account? <Link href="#" className="font-semibold text-primary underline-offset-4 hover:underline">Register</Link>
+          </p>
+        </CardFooter>
+      </Card>
+    </main>
+  );
 }

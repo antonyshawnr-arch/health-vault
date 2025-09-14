@@ -1,0 +1,59 @@
+import { Video } from 'lucide-react';
+
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { sampleDoctors } from '@/lib/data';
+
+export default function TelemedicinePage() {
+  return (
+    <div className="grid gap-4 md:gap-8">
+      <Card>
+        <CardHeader>
+          <CardTitle>Online Doctor Consultation</CardTitle>
+          <CardDescription>
+            Connect with healthcare professionals from the comfort of your home.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {sampleDoctors.map((doctor) => (
+            <Card key={doctor.id} className="flex flex-col">
+              <CardHeader className="flex flex-row items-center gap-4">
+                <Avatar className="h-12 w-12">
+                   <AvatarImage src={doctor.avatarUrl} alt={doctor.name} data-ai-hint="doctor portrait" />
+                  <AvatarFallback>{doctor.name.substring(0, 2)}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <CardTitle className="text-base">{doctor.name}</CardTitle>
+                  <CardDescription>{doctor.specialty}</CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-sm text-muted-foreground">
+                  Availability: {doctor.availability}
+                </p>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full">
+                  <Video className="mr-2 h-4 w-4" />
+                  Consult Now
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </CardContent>
+      </Card>
+       <Card>
+        <CardHeader>
+          <CardTitle>E-Prescriptions</CardTitle>
+          <CardDescription>
+            Access your digital prescriptions here. Currently, you have no active e-prescriptions.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="text-center text-muted-foreground py-12">
+            <p>No prescriptions found.</p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
