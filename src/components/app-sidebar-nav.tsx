@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren, HandHeart } from 'lucide-react';
+import { LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren, HandHeart, ScanFace } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -18,6 +18,7 @@ const navItems = [
   { href: '/telemedicine', icon: Stethoscope, label: 'Telemedicine' },
   { href: '/health-tips', icon: Lightbulb, label: 'Health Tips' },
   { href: '/record-analyzer', icon: ClipboardCheck, label: 'Record Analyzer' },
+  { href: '/face-lock', icon: ScanFace, label: 'Face Lock' },
 ];
 
 const emergencyNavItem = { href: '/emergency', icon: Siren, label: 'Emergency' };

@@ -39,7 +39,7 @@ export default function LoginPage() {
               <span className="bg-card px-2 text-muted-foreground">Or</span>
             </div>
           </div>
-          <Link href="/dashboard" className="w-full">
+          <Link href="/face-lock" className="w-full">
             <Button variant="outline" className="w-full">
               <Fingerprint className="mr-2 h-4 w-4" />
               Sign in with Biometrics
