@@ -10,13 +10,14 @@ import { Label } from '@/components/ui/label';
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
-      <div className="mb-4 flex flex-col items-center gap-3 text-foreground">
+    <main className="relative flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
+       <div className="login-background absolute inset-0 z-0" />
+      <div className="z-10 mb-4 flex flex-col items-center gap-3 text-foreground">
         <HealthVaultLogo />
         <h1 className="font-headline text-3xl font-bold tracking-tight">Health Vault</h1>
         <p className="text-sm text-muted-foreground">Your Digital Key to Better Health</p>
       </div>
-      <Card className="w-full max-w-sm shadow-lg">
+      <Card className="z-10 w-full max-w-sm shadow-lg">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
           <CardDescription>Sign in to access your digital health passport.</CardDescription>
