@@ -1,4 +1,4 @@
-import { Fingerprint, HeartPulse } from 'lucide-react';
+import { Fingerprint, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,9 +10,9 @@ export default function LoginPage() {
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
       <div className="mb-8 flex items-center gap-3 text-foreground">
         <div className="rounded-full bg-primary p-3">
-          <HeartPulse className="h-8 w-8 text-primary-foreground" />
+          <ShieldCheck className="h-8 w-8 text-primary-foreground" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight">CareCloud Passport</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Health Vault</h1>
       </div>
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader className="text-center">

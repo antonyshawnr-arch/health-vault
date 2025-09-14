@@ -3,8 +3,8 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'CareCloud Passport',
-  description: 'Your migrant-focused digital health passport.',
+  title: 'Health Vault',
+  description: 'Your secure digital health vault.',
 };
 
 export default function RootLayout({

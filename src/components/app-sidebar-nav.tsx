@@ -1,6 +1,6 @@
 'use client';
 
-import { HeartPulse, LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren } from 'lucide-react';
+import { LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -32,8 +32,8 @@ export function AppSidebarNav() {
           href="/dashboard"
           className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
         >
-          <HeartPulse className="h-5 w-5 transition-all group-hover:scale-110" />
-          <span className="sr-only">CareCloud Passport</span>
+          <ShieldCheck className="h-5 w-5 transition-all group-hover:scale-110" />
+          <span className="sr-only">Health Vault</span>
         </Link>
         {navItems.map((item) => (
           <Tooltip key={item.href}>
