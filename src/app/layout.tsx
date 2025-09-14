@@ -6,6 +6,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Health Vault',
   description: 'Your secure digital health vault.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
