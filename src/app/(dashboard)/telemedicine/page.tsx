@@ -1,5 +1,7 @@
-import { Video } from 'lucide-react';
+'use client';
 
+import { Video } from 'lucide-react';
+import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,10 +42,12 @@ export default function TelemedicinePage() {
                 </p>
               </CardContent>
               <CardFooter>
-                <Button className="w-full">
-                  <Video className="mr-2 h-4 w-4" />
-                  Consult Now
-                </Button>
+                <Link href={`/telemedicine/${doctor.id}`} className="w-full">
+                    <Button className="w-full">
+                        <Video className="mr-2 h-4 w-4" />
+                        Consult Now
+                    </Button>
+                </Link>
               </CardFooter>
             </Card>
           ))}
