@@ -1,18 +1,20 @@
-import { Fingerprint, ShieldCheck } from 'lucide-react';
+import { Fingerprint } from 'lucide-react';
 import Link from 'next/link';
+
+import { HealthVaultLogo } from '@/components/health-vault-logo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
+
 export default function LoginPage() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
-      <div className="mb-8 flex items-center gap-3 text-foreground">
-        <div className="rounded-full bg-primary p-3">
-          <ShieldCheck className="h-8 w-8 text-primary-foreground" />
-        </div>
+      <div className="mb-4 flex flex-col items-center gap-3 text-foreground">
+        <HealthVaultLogo />
         <h1 className="text-3xl font-bold tracking-tight">Health Vault</h1>
+        <p className="text-sm text-muted-foreground">Your Digital Key to Better Health</p>
       </div>
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader className="text-center">
