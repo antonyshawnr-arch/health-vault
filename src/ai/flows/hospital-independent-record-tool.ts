@@ -1,5 +1,3 @@
-// This file is machine-generated - edit at your own risk.
-
 'use server';
 
 /**
@@ -50,10 +48,9 @@ const analyzeMedicalRecordPrompt = ai.definePrompt({
   Analyze the following medical record and determine if any information is missing. Provide a completeness report and suggest prompts for the user to provide the missing information.
 
   Medical Record:
-  {{medicalRecord}}
+  {{{medicalRecord}}}
 
-  Completeness Report:
-  Suggested Prompts:`,
+  Do not output the completeness report and suggested prompts in markdown.`,
 });
 
 const analyzeMedicalRecordFlow = ai.defineFlow(
