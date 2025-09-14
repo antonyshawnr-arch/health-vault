@@ -61,7 +61,7 @@ export function AppHeader() {
       </Sheet>
       
       <div className="flex-1">
-        <h1 className="text-xl font-semibold">{pageTitle}</h1>
+        <h1 className="font-headline text-xl font-semibold">{pageTitle}</h1>
       </div>
 
       <DropdownMenu>

@@ -13,7 +13,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
       <div className="mb-4 flex flex-col items-center gap-3 text-foreground">
         <HealthVaultLogo />
-        <h1 className="text-3xl font-bold tracking-tight">Health Vault</h1>
+        <h1 className="font-headline text-3xl font-bold tracking-tight">Health Vault</h1>
         <p className="text-sm text-muted-foreground">Your Digital Key to Better Health</p>
       </div>
       <Card className="w-full max-w-sm shadow-lg">
