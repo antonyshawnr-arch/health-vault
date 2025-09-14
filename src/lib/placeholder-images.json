@@ -8,27 +8,39 @@
     },
     {
       "id": "doctor-avatar-1",
-      "description": "Doctor profile picture",
+      "description": "Doctor profile picture for Dr. Rajesh Nair",
       "imageUrl": "https://picsum.photos/seed/doc1/100/100",
       "imageHint": "doctor portrait"
     },
     {
       "id": "doctor-avatar-2",
-      "description": "Doctor profile picture",
+      "description": "Doctor profile picture for Dr. Anjali Menon",
       "imageUrl": "https://picsum.photos/seed/doc2/100/100",
       "imageHint": "doctor portrait"
     },
     {
       "id": "doctor-avatar-3",
-      "description": "Doctor profile picture",
+      "description": "Doctor profile picture for Dr. Vikram Singh",
       "imageUrl": "https://picsum.photos/seed/doc3/100/100",
       "imageHint": "doctor portrait"
     },
     {
-      "id": "dashboard-hero",
-      "description": "A calming image for the dashboard.",
-      "imageUrl": "https://picsum.photos/seed/hero1/1200/400",
-      "imageHint": "kerala nature"
+      "id": "dashboard-hero-1",
+      "description": "A calming image of Kerala backwaters for the dashboard.",
+      "imageUrl": "https://picsum.photos/seed/hero1/800/400",
+      "imageHint": "kerala backwaters"
+    },
+    {
+      "id": "dashboard-hero-2",
+      "description": "A picture of a yoga session in a serene environment.",
+      "imageUrl": "https://picsum.photos/seed/hero2/800/400",
+      "imageHint": "yoga meditation"
+    },
+    {
+      "id": "dashboard-hero-3",
+      "description": "A vibrant image of healthy food.",
+      "imageUrl": "https://picsum.photos/seed/hero3/800/400",
+      "imageHint": "healthy food"
     }
   ]
 }

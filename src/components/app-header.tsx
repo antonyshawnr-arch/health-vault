@@ -33,6 +33,7 @@ import {
 import { sampleUser } from '@/lib/data';
 
 import { AppSidebarNav } from './app-sidebar-nav';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 const getPageTitle = (pathname: string) => {
   const segment = pathname.split('/').pop();
@@ -44,6 +45,7 @@ export function AppHeader() {
   const pathname = usePathname();
   const pageTitle = getPageTitle(pathname);
   const { setTheme, theme } = useTheme()
+  const userAvatar = placeholderImages.find(p => p.id === 'user-avatar');
 
 
   return (
@@ -109,7 +111,7 @@ export function AppHeader() {
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
             <Avatar>
-              <AvatarImage src={sampleUser.avatarUrl} alt={sampleUser.name} data-ai-hint="person portrait" />
+              <AvatarImage src={userAvatar?.imageUrl} alt={sampleUser.name} data-ai-hint={userAvatar?.imageHint} />
               <AvatarFallback>{sampleUser.name.charAt(0)}</AvatarFallback>
             </Avatar>
           </Button>

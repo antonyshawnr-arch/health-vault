@@ -5,8 +5,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { sampleMedicalRecords, sampleUser } from '@/lib/data';
+import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 export default function DashboardPage() {
+  const dashboardHeroImages = placeholderImages.filter(p => p.id.startsWith('dashboard-hero'));
   return (
     <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
       <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:grid-cols-2 xl:col-span-3 xl:grid-cols-4">
@@ -18,14 +21,22 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Image
-              alt="Kerala Backwaters"
-              className="rounded-lg"
-              height="200"
-              src="https://picsum.photos/seed/hero1/800/400"
-              width={800}
-              data-ai-hint="kerala nature"
-            />
+            <Carousel opts={{ loop: true }} className="w-full">
+              <CarouselContent>
+                {dashboardHeroImages.map((img) => (
+                  <CarouselItem key={img.id}>
+                    <Image
+                      alt={img.description}
+                      className="rounded-lg aspect-video object-cover"
+                      height="400"
+                      src={img.imageUrl}
+                      width={800}
+                      data-ai-hint={img.imageHint}
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
           </CardContent>
         </Card>
 

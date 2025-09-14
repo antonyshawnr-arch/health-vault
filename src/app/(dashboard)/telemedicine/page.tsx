@@ -4,8 +4,14 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { sampleDoctors } from '@/lib/data';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 export default function TelemedicinePage() {
+  const getDoctorAvatar = (id: string) => {
+    const placeholder = placeholderImages.find(p => p.id === `doctor-avatar-${id.replace('doc','' )}`);
+    return placeholder?.imageUrl || `https://picsum.photos/seed/${id}/100/100`;
+  }
+
   return (
     <div className="grid gap-4 md:gap-8">
       <Card>
@@ -20,7 +26,7 @@ export default function TelemedicinePage() {
             <Card key={doctor.id} className="flex flex-col">
               <CardHeader className="flex flex-row items-center gap-4">
                 <Avatar className="h-12 w-12">
-                   <AvatarImage src={doctor.avatarUrl} alt={doctor.name} data-ai-hint="doctor portrait" />
+                   <AvatarImage src={getDoctorAvatar(doctor.id)} alt={doctor.name} data-ai-hint="doctor portrait" />
                   <AvatarFallback>{doctor.name.substring(0, 2)}</AvatarFallback>
                 </Avatar>
                 <div>

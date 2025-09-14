@@ -2,7 +2,6 @@ export type User = {
   name: string;
   dob: string;
   bloodType: string;
-  avatarUrl: string;
   allergies: string[];
   medications: string[];
   conditions: string[];
@@ -26,7 +25,6 @@ export type Doctor = {
   id: string;
   name: string;
   specialty: string;
-  avatarUrl: string;
   availability: string;
 };
 
@@ -34,7 +32,6 @@ export const sampleUser: User = {
   name: 'Priya Sharma',
   dob: '15 Aug 1995',
   bloodType: 'O+',
-  avatarUrl: 'https://picsum.photos/seed/user1/100/100',
   allergies: ['Penicillin', 'Dust Mites'],
   medications: ['Sumatriptan (for migraines)', 'Loratadine (for allergies)'],
   conditions: ['Chronic Migraines'],
@@ -52,7 +49,7 @@ export const sampleMedicalRecords: MedicalRecord[] = [
 ];
 
 export const sampleDoctors: Doctor[] = [
-    { id: 'doc001', name: 'Dr. Rajesh Nair', specialty: 'General Physician', avatarUrl: 'https://picsum.photos/seed/doc1/100/100', availability: 'Mon, Wed, Fri (9am - 1pm)' },
-    { id: 'doc002', name: 'Dr. Anjali Menon', specialty: 'Cardiologist', avatarUrl: 'https://picsum.photos/seed/doc2/100/100', availability: 'Tue, Thu (2pm - 5pm)' },
-    { id: 'doc003', name: 'Dr. Vikram Singh', specialty: 'Dermatologist', avatarUrl: 'https://picsum.photos/seed/doc3/100/100', availability: 'Mon - Fri (10am - 4pm)' },
+    { id: 'doc001', name: 'Dr. Rajesh Nair', specialty: 'General Physician', availability: 'Mon, Wed, Fri (9am - 1pm)' },
+    { id: 'doc002', name: 'Dr. Anjali Menon', specialty: 'Cardiologist', availability: 'Tue, Thu (2pm - 5pm)' },
+    { id: 'doc003', name: 'Dr. Vikram Singh', specialty: 'Dermatologist', availability: 'Mon - Fri (10am - 4pm)' },
 ];
