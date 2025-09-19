@@ -1,0 +1,177 @@
+'use client';
+
+import { useState } from 'react';
+import { Search, User, FilePlus, Upload, FileText, ChevronRight, AlertCircle, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { sampleUser, sampleMedicalRecords } from '@/lib/data';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+
+export default function HospitalPage() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchedPatient, setSearchedPatient] = useState<typeof sampleUser | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+    setSearchedPatient(null);
+
+    // Simulate API call
+    setTimeout(() => {
+      if (searchQuery.toLowerCase() === 'priya sharma' || searchQuery === '1234567890') {
+        setSearchedPatient(sampleUser);
+      } else {
+        setError('Patient not found. Please check the ID and try again.');
+      }
+      setIsLoading(false);
+    }, 1500);
+  };
+
+  return (
+    <div className="grid gap-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Patient Lookup</CardTitle>
+          <CardDescription>Search for a patient by their Name or User ID to view and manage their records.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSearch} className="flex items-center gap-4">
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Enter Patient Name or User ID..."
+                className="pl-10"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+            <Button type="submit" disabled={isLoading}>
+              {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
+              <span className="ml-2 hidden sm:inline">Search</span>
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      {error && (
+        <Card className="bg-destructive/10 border-destructive">
+          <CardHeader className="flex-row items-center gap-3 space-y-0">
+            <AlertCircle className="h-6 w-6 text-destructive" />
+            <div>
+              <CardTitle className="text-destructive">Search Failed</CardTitle>
+              <CardDescription className="text-destructive/80">{error}</CardDescription>
+            </div>
+          </CardHeader>
+        </Card>
+      )}
+
+      {searchedPatient && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-3">
+                  <User className="h-6 w-6 text-primary" />
+                  <span>{searchedPatient.name}</span>
+                </CardTitle>
+                <CardDescription>
+                  DOB: {searchedPatient.dob} | Blood Type: <span className="font-bold">{searchedPatient.bloodType}</span>
+                </CardDescription>
+              </div>
+              <div className="flex gap-2">
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline">
+                      <FilePlus className="mr-2 h-4 w-4" /> Add Record
+                    </Button>
+                  </DialogTrigger>
+                  <AddRecordDialog />
+                </Dialog>
+
+                <Button disabled>
+                  <Upload className="mr-2 h-4 w-4" /> Upload Document
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="grid gap-4">
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Key Information</h3>
+              <div className="flex flex-wrap gap-2">
+                 <div className="text-sm">
+                  <span className="font-semibold">Allergies: </span> 
+                  {searchedPatient.allergies.map(a => <Badge variant="secondary" key={a}>{a}</Badge>)}
+                 </div>
+                 <div className="text-sm">
+                   <span className="font-semibold">Conditions: </span>
+                   {searchedPatient.conditions.map(c => <Badge variant="outline" key={c}>{c}</Badge>)}
+                 </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Medical History</h3>
+              <div className="border rounded-lg">
+                {sampleMedicalRecords.map((record, index) => (
+                  <div key={record.id} className={`flex items-center justify-between p-4 text-sm ${index < sampleMedicalRecords.length - 1 ? 'border-b' : ''}`}>
+                    <div className="flex items-center gap-3">
+                      <FileText className="h-5 w-5 text-muted-foreground" />
+                      <div>
+                        <p className="font-medium">{record.title}</p>
+                        <p className="text-xs text-muted-foreground">{record.doctor} at {record.hospital}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                       <Badge variant={record.type === 'Lab Report' ? 'default' : record.type === 'Prescription' ? 'destructive' : 'secondary'}>{record.type}</Badge>
+                      <span className="w-24 text-right text-muted-foreground">{record.date}</span>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
+
+function AddRecordDialog() {
+  return (
+    <DialogContent className="sm:max-w-lg">
+      <DialogHeader>
+        <DialogTitle>Add New Medical Record</DialogTitle>
+      </DialogHeader>
+      <div className="grid gap-4 py-4">
+        <div className="grid gap-2">
+          <Label htmlFor="record-type">Record Type</Label>
+          <select id="record-type" className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+            <option>Consultation Note</option>
+            <option>Lab Report</option>
+            <option>Prescription</option>
+          </select>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="record-title">Title / Details</Label>
+          <Input id="record-title" placeholder="e.g., Annual Checkup" />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="record-notes">Notes / Content</Label>
+          <Textarea id="record-notes" placeholder="Enter notes, findings, or prescription details here..." rows={6} />
+        </div>
+      </div>
+       <CardFooter>
+          <Button type="submit" className="w-full">Save Record</Button>
+        </CardFooter>
+    </DialogContent>
+  )
+}

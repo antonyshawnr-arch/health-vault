@@ -65,7 +65,7 @@ export default function LoginPage() {
                   <Label htmlFor="hospital-password">Password</Label>
                   <Input id="hospital-password" type="password" required />
                 </div>
-                 <Link href="/dashboard" className="w-full mt-4">
+                 <Link href="/hospital" className="w-full mt-4">
                     <Button className="w-full">
                         <Hospital className="mr-2 h-4 w-4" />
                         Sign In as Hospital
