@@ -1,4 +1,7 @@
-import { ArrowRight, FileText, Heart, Phone } from 'lucide-react';
+
+'use client';
+
+import { ArrowRight, FileText, Heart, Phone, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
@@ -7,9 +10,24 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { sampleMedicalRecords, sampleUser } from '@/lib/data';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { useToast } from '@/hooks/use-toast';
+import { useEffect } from 'react';
 
 export default function DashboardPage() {
   const dashboardHeroImages = placeholderImages.filter(p => p.id.startsWith('dashboard-hero'));
+  const { toast } = useToast();
+
+  useEffect(() => {
+    // Simulate a notification for a new sign-in
+    toast({
+      variant: 'destructive',
+      title: 'New Sign-In Alert',
+      description: 'Your account was just accessed from a new device in Kochi, India.',
+      action: <Button variant="secondary">Review Activity</Button>,
+    });
+  }, [toast]);
+
+
   return (
     <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
       <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:grid-cols-2 xl:col-span-3 xl:grid-cols-4">
