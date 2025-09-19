@@ -4,7 +4,6 @@ import {
   Bell,
   Languages,
   LogOut,
-  PanelLeft,
   Settings,
   User,
   Moon,
@@ -25,19 +24,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from '@/components/ui/sheet';
 import { sampleUser } from '@/lib/data';
 
-import { AppSidebarNav } from './app-sidebar-nav';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { HealthVaultLogo } from './health-vault-logo';
 
 const getPageTitle = (pathname: string) => {
   const segment = pathname.split('/').pop();
-  if (!segment) return 'Dashboard';
+  if (!segment || segment === 'dashboard') return 'Dashboard';
+  if (pathname.includes('/telemedicine/')) return 'Video Call';
   return segment.charAt(0).toUpperCase() + segment.slice(1).replace('-', ' ');
 };
 
@@ -50,17 +45,9 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button size="icon" variant="outline" className="sm:hidden">
-            <PanelLeft className="h-5 w-5" />
-            <span className="sr-only">Toggle Menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="sm:max-w-xs">
-          <AppSidebarNav />
-        </SheetContent>
-      </Sheet>
+       <div className="sm:hidden">
+          <HealthVaultLogo className="h-8 w-8" />
+      </div>
       
       <div className="flex-1">
         <h1 className="font-headline text-xl font-semibold">{pageTitle}</h1>
