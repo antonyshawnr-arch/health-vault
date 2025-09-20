@@ -15,7 +15,7 @@ export default function EmergencyPage() {
           <CardHeader className="bg-destructive text-destructive-foreground text-center p-4 rounded-t-lg">
             <div className="flex items-center justify-center gap-2">
               <ShieldAlert className="h-8 w-8" />
-              <CardTitle className="text-3xl font-bold font-body">EMERGENCY INFORMATION</CardTitle>
+              <CardTitle className="text-3xl font-bold">EMERGENCY INFORMATION</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-6 md:p-8 grid gap-6">
