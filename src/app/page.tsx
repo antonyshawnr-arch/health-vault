@@ -76,7 +76,7 @@ export default function LoginPage() {
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <p className="text-center text-xs text-muted-foreground">
-            Don&apos;t have an account? <Link href="#" className="font-semibold text-primary underline-offset-4 hover:underline">Register</Link>
+            Don&apos;t have an account? <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">Register</Link>
           </p>
         </CardFooter>
       </Card>
