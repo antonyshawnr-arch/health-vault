@@ -75,8 +75,8 @@ export default function LoginPage() {
           </Tabs>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <p className="text-center text-xs text-muted-foreground">
-            Don&apos;t have an account? <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">Register</Link>
+           <p className="text-center text-xs text-muted-foreground">
+            Contact administrator for hospital access.
           </p>
         </CardFooter>
       </Card>

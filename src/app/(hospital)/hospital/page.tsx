@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, User, FilePlus, Upload, FileText, ChevronRight, AlertCircle, Loader2 } from 'lucide-react';
+import { Search, User, FilePlus, Upload, FileText, ChevronRight, AlertCircle, Loader2, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,6 +10,7 @@ import { sampleUser, sampleMedicalRecords } from '@/lib/data';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import Link from 'next/link';
 
 export default function HospitalPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -37,9 +38,20 @@ export default function HospitalPage() {
   return (
     <div className="grid gap-6">
       <Card>
-        <CardHeader>
-          <CardTitle>Patient Lookup</CardTitle>
-          <CardDescription>Search for a patient by their Name or User ID to view and manage their records.</CardDescription>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle>Patient Lookup</CardTitle>
+              <CardDescription>Search for a patient by their Name or User ID.</CardDescription>
+            </div>
+             <Dialog>
+                <DialogTrigger asChild>
+                    <Button>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Register Patient
+                    </Button>
+                </DialogTrigger>
+                <RegisterPatientDialog />
+            </Dialog>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSearch} className="flex items-center gap-4">
@@ -172,6 +184,55 @@ function AddRecordDialog() {
        <CardFooter>
           <Button type="submit" className="w-full">Save Record</Button>
         </CardFooter>
+    </DialogContent>
+  )
+}
+
+
+function RegisterPatientDialog() {
+  const handleRegister = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, you would handle form submission to your backend here.
+    // For this prototype, we can just log to console and maybe show a success toast.
+    console.log('Patient registration submitted');
+    // Here you would likely close the dialog. We'll leave it for the user to close for now.
+  };
+
+  return (
+     <DialogContent className="sm:max-w-2xl">
+      <DialogHeader>
+        <DialogTitle>Register New Patient</DialogTitle>
+        <CardDescription>
+            Fill out the form below to create a secure health passport for a new patient.
+        </CardDescription>
+      </DialogHeader>
+       <form onSubmit={handleRegister} className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div className="grid gap-2">
+              <Label htmlFor="fullName">Full Name</Label>
+              <Input id="fullName" placeholder="Priya Sharma" required />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="dob">Date of Birth</Label>
+              <Input id="dob" type="date" required />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="userId">User ID</Label>
+              <Input id="userId" placeholder="Passport or Aadhaar No." required />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="bloodType">Blood Type</Label>
+              <Input id="bloodType" placeholder="e.g. O+" />
+            </div>
+            <div className="grid gap-2 md:col-span-2">
+              <Label htmlFor="password">Set Initial Password</Label>
+              <Input id="password" type="password" required />
+            </div>
+             <div className="md:col-span-2 mt-4">
+                 <Button type="submit" className="w-full" size="lg">
+                    Create Patient Account
+                </Button>
+            </div>
+          </form>
     </DialogContent>
   )
 }
