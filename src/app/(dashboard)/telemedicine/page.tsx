@@ -37,12 +37,15 @@ export default function TelemedicinePage() {
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
-                <p className="text-sm text-muted-foreground">
+                 <p className="text-sm text-muted-foreground">
                   Availability: {doctor.availability}
+                </p>
+                <p className="text-lg font-semibold mt-2">
+                  Fee: ₹{doctor.fee}
                 </p>
               </CardContent>
               <CardFooter>
-                <Link href={`/telemedicine/${doctor.id}`} className="w-full">
+                <Link href={`/payment?doctorId=${doctor.id}&amount=${doctor.fee}`} className="w-full">
                     <Button className="w-full">
                         <Video className="mr-2 h-4 w-4" />
                         Consult Now

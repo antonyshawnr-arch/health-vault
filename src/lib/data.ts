@@ -26,6 +26,7 @@ export type Doctor = {
   name: string;
   specialty: string;
   availability: string;
+  fee: number;
 };
 
 export const sampleUser: User = {
@@ -49,7 +50,7 @@ export const sampleMedicalRecords: MedicalRecord[] = [
 ];
 
 export const sampleDoctors: Doctor[] = [
-    { id: 'doc001', name: 'Dr. Rajesh Nair', specialty: 'General Physician', availability: 'Mon, Wed, Fri (9am - 1pm)' },
-    { id: 'doc002', name: 'Dr. Anjali Menon', specialty: 'Cardiologist', availability: 'Tue, Thu (2pm - 5pm)' },
-    { id: 'doc003', name: 'Dr. Vikram Singh', specialty: 'Dermatologist', availability: 'Mon - Fri (10am - 4pm)' },
+    { id: 'doc001', name: 'Dr. Rajesh Nair', specialty: 'General Physician', availability: 'Mon, Wed, Fri (9am - 1pm)', fee: 500 },
+    { id: 'doc002', name: 'Dr. Anjali Menon', specialty: 'Cardiologist', availability: 'Tue, Thu (2pm - 5pm)', fee: 800 },
+    { id: 'doc003', name: 'Dr. Vikram Singh', specialty: 'Dermatologist', availability: 'Mon - Fri (10am - 4pm)', fee: 650 },
 ];
