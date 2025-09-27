@@ -40,7 +40,7 @@ export default function LoginPage() {
         <h1 className="font-headline text-3xl font-bold tracking-tight">{t('appTitle')}</h1>
         <p className="text-sm text-muted-foreground">{t('appSubtitle')}</p>
       </div>
-      <Card className="z-10 w-full max-w-md shadow-lg">
+      <Card className="z-10 w-full max-w-lg shadow-lg">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">{t('welcomeBack')}</CardTitle>
           <CardDescription>{t('signInDescription')}</CardDescription>
