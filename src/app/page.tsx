@@ -1,9 +1,10 @@
-import { Fingerprint, Hospital } from 'lucide-react';
+import { Fingerprint, Hospital, Languages } from 'lucide-react';
 import Link from 'next/link';
 
 import { HealthVaultLogo } from '@/components/health-vault-logo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -12,6 +13,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export default function LoginPage() {
   return (
     <main className="relative flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
+       <div className="absolute top-4 right-4 z-20">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon">
+                <Languages className="h-5 w-5" />
+                <span className="sr-only">Change language</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Language</DropdownMenuLabel>
+              <DropdownMenuItem>English</DropdownMenuItem>
+              <DropdownMenuItem>മലയാളം (Malayalam)</DropdownMenuItem>
+              <DropdownMenuItem>தமிழ் (Tamil)</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
        <div className="login-background absolute inset-0 z-0" />
       <div className="z-10 mb-4 flex flex-col items-center gap-3 text-foreground">
         <HealthVaultLogo />
