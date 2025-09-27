@@ -97,7 +97,7 @@ export default function DashboardPage() {
           </CardContent>
           <CardFooter>
             <Link href="/emergency" className="w-full">
-              <Button variant="destructive" className="w-full" size="lg">
+              <Button variant="destructive" className="w-full text-base" size="lg">
                 {t('goToEmergencyView')}
               </Button>
             </Link>
