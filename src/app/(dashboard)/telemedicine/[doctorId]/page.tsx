@@ -4,12 +4,13 @@ import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, PhoneOff, Video, VideoOff, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { sampleDoctors } from '@/lib/data';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function VideoCallPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -21,6 +22,7 @@ export default function VideoCallPage() {
   const params = useParams();
   const { doctorId } = params;
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const doctor = sampleDoctors.find(d => d.id === doctorId);
 
@@ -35,8 +37,8 @@ export default function VideoCallPage() {
         setHasCameraPermission(false);
         toast({
             variant: 'destructive',
-            title: 'Unsupported Browser',
-            description: 'Your browser does not support camera access.',
+            title: t('unsupportedBrowser'),
+            description: t('cameraNotSupported'),
         });
         return;
       }
@@ -52,8 +54,8 @@ export default function VideoCallPage() {
         setHasCameraPermission(false);
         toast({
           variant: 'destructive',
-          title: 'Camera Access Denied',
-          description: 'Please enable camera permissions to start the call.',
+          title: t('cameraAccessDenied'),
+          description: t('enableCameraAccess'),
         });
       }
     };
@@ -66,7 +68,7 @@ export default function VideoCallPage() {
         stream.getTracks().forEach(track => track.stop());
       }
     };
-  }, [toast]);
+  }, [toast, t]);
   
   const toggleMute = () => {
       setIsMuted(!isMuted);
@@ -93,11 +95,11 @@ export default function VideoCallPage() {
       <div className="flex items-center justify-center h-full">
         <Card>
           <CardHeader>
-            <CardTitle>Doctor not found</CardTitle>
+            <CardTitle>{t('doctorNotFound')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>The doctor you are trying to call does not exist.</p>
-            <Button onClick={() => router.push('/telemedicine')} className="mt-4">Go Back</Button>
+            <p>{t('doctorNotFoundDescription')}</p>
+            <Button onClick={() => router.push('/telemedicine')} className="mt-4">{t('goBack')}</Button>
           </CardContent>
         </Card>
       </div>
@@ -122,15 +124,15 @@ export default function VideoCallPage() {
           {isVideoOff && (
             <div className="flex flex-col items-center gap-2">
                 <User className="h-24 w-24 text-muted-foreground"/>
-                <p>Your video is off</p>
+                <p>{t('yourVideoIsOff')}</p>
             </div>
           )}
           <div className="absolute top-4 left-4 text-sm bg-black/50 px-2 py-1 rounded-md">You</div>
            {hasCameraPermission === false && (
               <Alert variant="destructive" className="absolute bottom-4 left-4 right-4 w-auto">
-                <AlertTitle>Camera Access Required</AlertTitle>
+                <AlertTitle>{t('cameraAccessRequired')}</AlertTitle>
                 <AlertDescription>
-                  Please allow camera access in your browser settings.
+                  {t('allowCameraAccess')}
                 </AlertDescription>
               </Alert>
             )}

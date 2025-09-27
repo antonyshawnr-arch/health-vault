@@ -10,8 +10,10 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { sampleUser } from '@/lib/data';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function HealthTipsPage() {
+  const { t } = useTranslation();
   const [healthData, setHealthData] = useState(
     `Current Conditions: ${sampleUser.conditions.join(', ')}\nAllergies: ${sampleUser.allergies.join(', ')}`
   );
@@ -34,7 +36,7 @@ export default function HealthTipsPage() {
       });
       setTips(result.healthTips);
     } catch (err) {
-      setError('Failed to generate health tips. Please try again.');
+      setError(t('failedToGenerateHealthTips'));
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -46,15 +48,15 @@ export default function HealthTipsPage() {
       <div className="md:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>Generate Health Tips</CardTitle>
+            <CardTitle>{t('generateHealthTips')}</CardTitle>
             <CardDescription>
-              Get AI-powered health tips tailored to your profile and location.
+              {t('healthTipsDescription')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="grid gap-4">
               <div className="grid gap-2">
-                <Label htmlFor="health-data">Your Health Profile</Label>
+                <Label htmlFor="health-data">{t('yourHealthProfile')}</Label>
                 <Textarea
                   id="health-data"
                   value={healthData}
@@ -63,7 +65,7 @@ export default function HealthTipsPage() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="location">Your Location</Label>
+                <Label htmlFor="location">{t('yourLocation')}</Label>
                 <Textarea
                   id="location"
                   value={location}
@@ -72,7 +74,7 @@ export default function HealthTipsPage() {
                 />
               </div>
               <Button type="submit" disabled={isLoading} className="w-full">
-                {isLoading ? 'Generating...' : <> <Wand2 className="mr-2 h-4 w-4" /> Generate Tips </>}
+                {isLoading ? t('generating') : <> <Wand2 className="mr-2 h-4 w-4" /> {t('generate')} </>}
               </Button>
             </form>
           </CardContent>
@@ -83,7 +85,7 @@ export default function HealthTipsPage() {
           <CardHeader>
              <CardTitle className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" />
-                <span>Your Personalized Tips</span>
+                <span>{t('yourPersonalizedTips')}</span>
              </CardTitle>
           </CardHeader>
           <CardContent>
@@ -97,7 +99,7 @@ export default function HealthTipsPage() {
             {error && <p className="text-destructive">{error}</p>}
             {!isLoading && !error && tips.length === 0 && (
               <div className="text-center text-muted-foreground py-12">
-                <p>Your generated health tips will appear here.</p>
+                <p>{t('healthTipsAppearHere')}</p>
               </div>
             )}
             {tips.length > 0 && (

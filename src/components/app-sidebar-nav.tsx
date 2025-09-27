@@ -11,21 +11,23 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
-
-const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/records', icon: FileText, label: 'Medical Records' },
-  { href: '/telemedicine', icon: Stethoscope, label: 'Telemedicine' },
-  { href: '/payment', icon: CreditCard, label: 'Payment' },
-  { href: '/health-tips', icon: Lightbulb, label: 'Health Tips' },
-  { href: '/record-analyzer', icon: ClipboardCheck, label: 'Record Analyzer' },
-  { href: '/face-lock', icon: ScanFace, label: 'Face Lock' },
-];
-
-const emergencyNavItem = { href: '/emergency', icon: Siren, label: 'Emergency' };
+import { useTranslation } from '@/hooks/use-translation';
 
 export function AppSidebarNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: '/dashboard', icon: LayoutDashboard, label: t('dashboard') },
+    { href: '/records', icon: FileText, label: t('medicalRecords') },
+    { href: '/telemedicine', icon: Stethoscope, label: t('telemedicine') },
+    { href: '/payment', icon: CreditCard, label: t('payment') },
+    { href: '/health-tips', icon: Lightbulb, label: t('healthTips') },
+    { href: '/record-analyzer', icon: ClipboardCheck, label: t('recordAnalyzer') },
+    { href: '/face-lock', icon: ScanFace, label: t('faceLock') },
+  ];
+
+  const emergencyNavItem = { href: '/emergency', icon: Siren, label: t('emergency') };
 
   return (
     <TooltipProvider>

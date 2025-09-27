@@ -30,19 +30,30 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import { HealthVaultLogo } from './health-vault-logo';
 import { useTranslation } from '@/hooks/use-translation';
 
-const getPageTitle = (pathname: string) => {
-  const segment = pathname.split('/').pop();
-  if (!segment || segment === 'dashboard') return 'Dashboard';
-  if (pathname.includes('/telemedicine/')) return 'Video Call';
-  return segment.charAt(0).toUpperCase() + segment.slice(1).replace('-', ' ');
+const getPageTitle = (pathname: string, t: (key: string) => string) => {
+  const segment = pathname.split('/').pop() || 'dashboard';
+
+  switch (segment) {
+    case 'dashboard': return t('dashboard');
+    case 'records': return t('medicalRecords');
+    case 'telemedicine': return t('telemedicine');
+    case 'payment': return t('payment');
+    case 'health-tips': return t('healthTips');
+    case 'record-analyzer': return t('recordAnalyzer');
+    case 'face-lock': return t('faceLock');
+    case 'emergency': return t('emergency');
+    default:
+      if (pathname.includes('/telemedicine/')) return t('videoCall');
+      return segment.charAt(0).toUpperCase() + segment.slice(1).replace('-', ' ');
+  }
 };
 
 export function AppHeader() {
   const pathname = usePathname();
-  const pageTitle = getPageTitle(pathname);
+  const { t, setLanguage } = useTranslation();
+  const pageTitle = getPageTitle(pathname, t);
   const { setTheme, theme } = useTheme()
   const userAvatar = placeholderImages.find(p => p.id === 'user-avatar');
-  const { t, setLanguage } = useTranslation();
 
 
   return (
@@ -106,21 +117,21 @@ export function AppHeader() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('myAccount')}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <User className="mr-2 h-4 w-4" />
-            Profile
+            {t('profile')}
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />
-            Settings
+            {t('settings')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
              <Link href="/">
               <LogOut className="mr-2 h-4 w-4" />
-              Logout
+              {t('logout')}
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>

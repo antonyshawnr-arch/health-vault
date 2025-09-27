@@ -1,3 +1,5 @@
+'use client';
+
 import { UserCircle } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
@@ -17,59 +19,79 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 import { sampleMedicalRecords, sampleUser } from '@/lib/data';
+import { useTranslation } from '@/hooks/use-translation';
+import React from 'react';
 
 export default function RecordsPage() {
+  const { t } = useTranslation();
+  
   return (
     <Tabs defaultValue="all">
       <div className="flex items-center">
         <TabsList>
-          <TabsTrigger value="all">All Records</TabsTrigger>
-          <TabsTrigger value="reports">Lab Reports</TabsTrigger>
-          <TabsTrigger value="prescriptions">Prescriptions</TabsTrigger>
-          <TabsTrigger value="notes">Consultations</TabsTrigger>
+          <TabsTrigger value="all">{t('allRecords')}</TabsTrigger>
+          <TabsTrigger value="reports">{t('labReports')}</TabsTrigger>
+          <TabsTrigger value="prescriptions">{t('prescriptions')}</TabsTrigger>
+          <TabsTrigger value="notes">{t('consultations')}</TabsTrigger>
         </TabsList>
       </div>
       <div className="grid gap-4 md:gap-8 lg:grid-cols-3 mt-4">
         <div className="lg:col-span-2">
             <TabsContent value="all">
-                <RecordsTable records={sampleMedicalRecords} title="All Medical Records" description="A complete history of your medical interactions."/>
+                <RecordsTable 
+                    records={sampleMedicalRecords} 
+                    title={t('allMedicalRecords')} 
+                    description={t('allMedicalRecordsDescription')}
+                />
             </TabsContent>
             <TabsContent value="reports">
-                <RecordsTable records={sampleMedicalRecords.filter(r => r.type === 'Lab Report')} title="Lab Reports" description="Your history of lab tests and results."/>
+                <RecordsTable 
+                    records={sampleMedicalRecords.filter(r => r.type === 'Lab Report')} 
+                    title={t('labReports')} 
+                    description={t('labReportsDescription')}
+                />
             </TabsContent>
              <TabsContent value="prescriptions">
-                <RecordsTable records={sampleMedicalRecords.filter(r => r.type === 'Prescription')} title="Prescriptions" description="All prescriptions issued by your doctors."/>
+                <RecordsTable 
+                    records={sampleMedicalRecords.filter(r => r.type === 'Prescription')} 
+                    title={t('prescriptions')} 
+                    description={t('prescriptionsDescription')}
+                />
             </TabsContent>
             <TabsContent value="notes">
-                <RecordsTable records={sampleMedicalRecords.filter(r => r.type === 'Consultation Note')} title="Consultation Notes" description="Notes and summaries from your doctor visits."/>
+                <RecordsTable 
+                    records={sampleMedicalRecords.filter(r => r.type === 'Consultation Note')} 
+                    title={t('consultations')} 
+                    description={t('consultationNotesDescription')}
+                />
             </TabsContent>
         </div>
         <div className="lg:col-span-1">
             <Card>
                 <CardHeader>
-                    <CardTitle className='flex items-center gap-2'><UserCircle className='w-6 h-6' /> Patient Details</CardTitle>
+                    <CardTitle className='flex items-center gap-2'><UserCircle className='w-6 h-6' /> {t('patientDetails')}</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 text-sm">
                     <div className="flex justify-between">
-                        <span className="text-muted-foreground">Name</span>
+                        <span className="text-muted-foreground">{t('name')}</span>
                         <span className="font-medium">{sampleUser.name}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-muted-foreground">Date of Birth</span>
+                        <span className="text-muted-foreground">{t('dob')}</span>
                         <span className="font-medium">{sampleUser.dob}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-muted-foreground">Blood Type</span>
+                        <span className="text-muted-foreground">{t('bloodType')}</span>
                         <span className="font-bold text-lg">{sampleUser.bloodType}</span>
                     </div>
                      <div className="flex justify-between items-start">
-                        <span className="text-muted-foreground pt-1">Allergies</span>
+                        <span className="text-muted-foreground pt-1">{t('allergies')}</span>
                         <div className="flex flex-wrap gap-1 justify-end">
                             {sampleUser.allergies.map(a => <Badge key={a} variant="secondary">{a}</Badge>)}
                         </div>
                     </div>
                     <div className="flex justify-between items-start">
-                        <span className="text-muted-foreground pt-1">Conditions</span>
+                        <span className="text-muted-foreground pt-1">{t('conditions')}</span>
                          <div className="flex flex-wrap gap-1 justify-end">
                             {sampleUser.conditions.map(c => <Badge key={c} variant="outline">{c}</Badge>)}
                         </div>
@@ -83,6 +105,7 @@ export default function RecordsPage() {
 }
 
 function RecordsTable({records, title, description}: {records: typeof sampleMedicalRecords, title: string, description: string}) {
+    const { t } = useTranslation();
     return (
         <Card>
             <CardHeader>
@@ -93,10 +116,10 @@ function RecordsTable({records, title, description}: {records: typeof sampleMedi
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Details</TableHead>
-                    <TableHead>Provider</TableHead>
+                    <TableHead>{t('date')}</TableHead>
+                    <TableHead>{t('type')}</TableHead>
+                    <TableHead>{t('details')}</TableHead>
+                    <TableHead>{t('provider')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

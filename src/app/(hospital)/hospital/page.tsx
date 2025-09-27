@@ -11,8 +11,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function HospitalPage() {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchedPatient, setSearchedPatient] = useState<typeof sampleUser | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -29,7 +31,7 @@ export default function HospitalPage() {
       if (searchQuery.toLowerCase() === 'priya sharma' || searchQuery === '1234567890') {
         setSearchedPatient(sampleUser);
       } else {
-        setError('Patient not found. Please check the ID and try again.');
+        setError(t('patientNotFound'));
       }
       setIsLoading(false);
     }, 1500);
@@ -40,14 +42,14 @@ export default function HospitalPage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>Patient Lookup</CardTitle>
-              <CardDescription>Search for a patient by their Name or User ID.</CardDescription>
+              <CardTitle>{t('patientLookup')}</CardTitle>
+              <CardDescription>{t('patientLookupDescription')}</CardDescription>
             </div>
              <Dialog>
                 <DialogTrigger asChild>
                     <Button>
                         <UserPlus className="mr-2 h-4 w-4" />
-                        Register Patient
+                        {t('registerPatient')}
                     </Button>
                 </DialogTrigger>
                 <RegisterPatientDialog />
@@ -59,7 +61,7 @@ export default function HospitalPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Enter Patient Name or User ID..."
+                placeholder={t('searchPlaceholder')}
                 className="pl-10"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -67,7 +69,7 @@ export default function HospitalPage() {
             </div>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
-              <span className="ml-2 hidden sm:inline">Search</span>
+              <span className="ml-2 hidden sm:inline">{t('search')}</span>
             </Button>
           </form>
         </CardContent>
@@ -78,7 +80,7 @@ export default function HospitalPage() {
           <CardHeader className="flex-row items-center gap-3 space-y-0">
             <AlertCircle className="h-6 w-6 text-destructive" />
             <div>
-              <CardTitle className="text-destructive">Search Failed</CardTitle>
+              <CardTitle className="text-destructive">{t('searchFailed')}</CardTitle>
               <CardDescription className="text-destructive/80">{error}</CardDescription>
             </div>
           </CardHeader>
@@ -95,42 +97,42 @@ export default function HospitalPage() {
                   <span>{searchedPatient.name}</span>
                 </CardTitle>
                 <CardDescription>
-                  DOB: {searchedPatient.dob} | Blood Type: <span className="font-bold">{searchedPatient.bloodType}</span>
+                  {t('dob')}: {searchedPatient.dob} | {t('bloodType')}: <span className="font-bold">{searchedPatient.bloodType}</span>
                 </CardDescription>
               </div>
               <div className="flex gap-2">
                 <Dialog>
                   <DialogTrigger asChild>
                     <Button variant="outline">
-                      <FilePlus className="mr-2 h-4 w-4" /> Add Record
+                      <FilePlus className="mr-2 h-4 w-4" /> {t('addRecord')}
                     </Button>
                   </DialogTrigger>
                   <AddRecordDialog />
                 </Dialog>
 
                 <Button disabled>
-                  <Upload className="mr-2 h-4 w-4" /> Upload Document
+                  <Upload className="mr-2 h-4 w-4" /> {t('uploadDocument')}
                 </Button>
               </div>
             </div>
           </CardHeader>
           <CardContent className="grid gap-4">
             <div>
-              <h3 className="text-sm font-medium text-muted-foreground mb-2">Key Information</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">{t('keyInformation')}</h3>
               <div className="flex flex-wrap gap-2">
                  <div className="text-sm">
-                  <span className="font-semibold">Allergies: </span> 
+                  <span className="font-semibold">{t('allergies')}: </span> 
                   {searchedPatient.allergies.map(a => <Badge variant="secondary" key={a}>{a}</Badge>)}
                  </div>
                  <div className="text-sm">
-                   <span className="font-semibold">Conditions: </span>
+                   <span className="font-semibold">{t('conditions')}: </span>
                    {searchedPatient.conditions.map(c => <Badge variant="outline" key={c}>{c}</Badge>)}
                  </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-sm font-medium text-muted-foreground mb-2">Medical History</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">{t('medicalHistory')}</h3>
               <div className="border rounded-lg">
                 {sampleMedicalRecords.map((record, index) => (
                   <div key={record.id} className={`flex items-center justify-between p-4 text-sm ${index < sampleMedicalRecords.length - 1 ? 'border-b' : ''}`}>
@@ -158,31 +160,32 @@ export default function HospitalPage() {
 }
 
 function AddRecordDialog() {
+  const { t } = useTranslation();
   return (
     <DialogContent className="sm:max-w-lg">
       <DialogHeader>
-        <DialogTitle>Add New Medical Record</DialogTitle>
+        <DialogTitle>{t('addNewMedicalRecord')}</DialogTitle>
       </DialogHeader>
       <div className="grid gap-4 py-4">
         <div className="grid gap-2">
-          <Label htmlFor="record-type">Record Type</Label>
+          <Label htmlFor="record-type">{t('recordType')}</Label>
           <select id="record-type" className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
-            <option>Consultation Note</option>
-            <option>Lab Report</option>
-            <option>Prescription</option>
+            <option>{t('consultationNote')}</option>
+            <option>{t('labReport')}</option>
+            <option>{t('prescription')}</option>
           </select>
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="record-title">Title / Details</Label>
-          <Input id="record-title" placeholder="e.g., Annual Checkup" />
+          <Label htmlFor="record-title">{t('titleDetails')}</Label>
+          <Input id="record-title" placeholder={t('titleDetailsPlaceholder')} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="record-notes">Notes / Content</Label>
-          <Textarea id="record-notes" placeholder="Enter notes, findings, or prescription details here..." rows={6} />
+          <Label htmlFor="record-notes">{t('notesContent')}</Label>
+          <Textarea id="record-notes" placeholder={t('notesContentPlaceholder')} rows={6} />
         </div>
       </div>
        <CardFooter>
-          <Button type="submit" className="w-full">Save Record</Button>
+          <Button type="submit" className="w-full">{t('saveRecord')}</Button>
         </CardFooter>
     </DialogContent>
   )
@@ -190,6 +193,7 @@ function AddRecordDialog() {
 
 
 function RegisterPatientDialog() {
+  const { t } = useTranslation();
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
     // In a real app, you would handle form submission to your backend here.
@@ -201,35 +205,35 @@ function RegisterPatientDialog() {
   return (
      <DialogContent className="sm:max-w-2xl">
       <DialogHeader>
-        <DialogTitle>Register New Patient</DialogTitle>
+        <DialogTitle>{t('registerNewPatient')}</DialogTitle>
         <CardDescription>
-            Fill out the form below to create a secure health passport for a new patient.
+            {t('registerNewPatientDescription')}
         </CardDescription>
       </DialogHeader>
        <form onSubmit={handleRegister} className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
             <div className="grid gap-2">
-              <Label htmlFor="fullName">Full Name</Label>
+              <Label htmlFor="fullName">{t('fullName')}</Label>
               <Input id="fullName" placeholder="Priya Sharma" required />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="dob">Date of Birth</Label>
+              <Label htmlFor="dob">{t('dob')}</Label>
               <Input id="dob" type="date" required />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="userId">User ID</Label>
-              <Input id="userId" placeholder="Passport or Aadhaar No." required />
+              <Label htmlFor="userId">{t('userIdLabel')}</Label>
+              <Input id="userId" placeholder={t('userIdPlaceholder')} required />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="bloodType">Blood Type</Label>
+              <Label htmlFor="bloodType">{t('bloodType')}</Label>
               <Input id="bloodType" placeholder="e.g. O+" />
             </div>
             <div className="grid gap-2 md:col-span-2">
-              <Label htmlFor="password">Set Initial Password</Label>
+              <Label htmlFor="password">{t('setInitialPassword')}</Label>
               <Input id="password" type="password" required />
             </div>
              <div className="md:col-span-2 mt-4">
                  <Button type="submit" className="w-full" size="lg">
-                    Create Patient Account
+                    {t('createPatientAccount')}
                 </Button>
             </div>
           </form>

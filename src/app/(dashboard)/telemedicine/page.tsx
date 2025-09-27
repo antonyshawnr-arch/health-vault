@@ -7,8 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { sampleDoctors } from '@/lib/data';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function TelemedicinePage() {
+  const { t } = useTranslation();
   const getDoctorAvatar = (id: string) => {
     const placeholder = placeholderImages.find(p => p.id === `doctor-avatar-${id.replace('doc','' )}`);
     return placeholder?.imageUrl || `https://picsum.photos/seed/${id}/100/100`;
@@ -18,9 +20,9 @@ export default function TelemedicinePage() {
     <div className="grid gap-4 md:gap-8">
       <Card>
         <CardHeader>
-          <CardTitle>Online Doctor Consultation</CardTitle>
+          <CardTitle>{t('onlineDoctorConsultation')}</CardTitle>
           <CardDescription>
-            Connect with healthcare professionals from the comfort of your home.
+            {t('onlineDoctorConsultationDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -38,17 +40,17 @@ export default function TelemedicinePage() {
               </CardHeader>
               <CardContent className="flex-grow">
                  <p className="text-sm text-muted-foreground">
-                  Availability: {doctor.availability}
+                  {t('availability')}: {doctor.availability}
                 </p>
                 <p className="text-lg font-semibold mt-2">
-                  Fee: ₹{doctor.fee}
+                  {t('fee')}: ₹{doctor.fee}
                 </p>
               </CardContent>
               <CardFooter>
                 <Link href={`/payment?doctorId=${doctor.id}&amount=${doctor.fee}`} className="w-full">
                     <Button className="w-full">
                         <Video className="mr-2 h-4 w-4" />
-                        Consult Now
+                        {t('consultNow')}
                     </Button>
                 </Link>
               </CardFooter>
@@ -58,13 +60,13 @@ export default function TelemedicinePage() {
       </Card>
        <Card>
         <CardHeader>
-          <CardTitle>E-Prescriptions</CardTitle>
+          <CardTitle>{t('ePrescriptions')}</CardTitle>
           <CardDescription>
-            Access your digital prescriptions here. Currently, you have no active e-prescriptions.
+            {t('ePrescriptionsDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent className="text-center text-muted-foreground py-12">
-            <p>No prescriptions found.</p>
+            <p>{t('noPrescriptionsFound')}</p>
         </CardContent>
       </Card>
     </div>

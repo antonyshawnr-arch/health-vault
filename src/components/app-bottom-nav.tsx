@@ -10,17 +10,19 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-
-const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/records', icon: FileText, label: 'Records' },
-  { href: '/telemedicine', icon: Stethoscope, label: 'Consult' },
-  { href: '/payment', icon: CreditCard, label: 'Payment' },
-  { href: '/emergency', icon: Siren, label: 'Emergency' },
-];
+import { useTranslation } from '@/hooks/use-translation';
 
 export function AppBottomNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: '/dashboard', icon: LayoutDashboard, label: t('dashboard') },
+    { href: '/records', icon: FileText, label: t('medicalRecords') },
+    { href: '/telemedicine', icon: Stethoscope, label: t('consult') },
+    { href: '/payment', icon: CreditCard, label: t('payment') },
+    { href: '/emergency', icon: Siren, label: t('emergency') },
+  ];
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-10 border-t bg-background/95 backdrop-blur-sm sm:hidden">

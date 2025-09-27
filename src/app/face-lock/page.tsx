@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function FaceLockPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -17,6 +18,7 @@ export default function FaceLockPage() {
   const [scanStatus, setScanStatus] = useState<'scanning' | 'success' | 'idle'>('idle');
   const router = useRouter();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const getCameraPermission = async () => {
@@ -24,8 +26,8 @@ export default function FaceLockPage() {
         setHasCameraPermission(false);
         toast({
             variant: 'destructive',
-            title: 'Unsupported Browser',
-            description: 'Your browser does not support camera access.',
+            title: t('unsupportedBrowser'),
+            description: t('cameraNotSupported'),
         });
         return;
       }
@@ -42,8 +44,8 @@ export default function FaceLockPage() {
         setHasCameraPermission(false);
         toast({
           variant: 'destructive',
-          title: 'Camera Access Denied',
-          description: 'Please enable camera permissions in your browser settings to use this feature.',
+          title: t('cameraAccessDenied'),
+          description: t('enableCameraAccess'),
         });
       }
     };
@@ -58,14 +60,14 @@ export default function FaceLockPage() {
       }
     };
 
-  }, [toast]);
+  }, [toast, t]);
 
   const handleScan = () => {
     if (!hasCameraPermission) {
        toast({
           variant: 'destructive',
-          title: 'Cannot Scan',
-          description: 'Camera access is required for face lock.',
+          title: t('cannotScan'),
+          description: t('cameraRequiredForFaceLock'),
         });
       return;
     }
@@ -90,11 +92,11 @@ export default function FaceLockPage() {
   const getStatusContent = () => {
       switch(scanStatus) {
           case 'scanning':
-              return { icon: <ScanFace className="h-10 w-10 text-primary animate-pulse" />, text: 'Scanning...' };
+              return { icon: <ScanFace className="h-10 w-10 text-primary animate-pulse" />, text: t('scanning') };
           case 'success':
-              return { icon: <CheckCircle className="h-10 w-10 text-green-500" />, text: 'Access Granted!' };
+              return { icon: <CheckCircle className="h-10 w-10 text-green-500" />, text: t('accessGranted') };
           default:
-              return { icon: <ScanFace className="h-10 w-10 text-muted-foreground" />, text: 'Ready to Scan' };
+              return { icon: <ScanFace className="h-10 w-10 text-muted-foreground" />, text: t('readyToScan') };
       }
   }
   
@@ -105,8 +107,8 @@ export default function FaceLockPage() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center">
-          <CardTitle>Biometric Sign In</CardTitle>
-          <CardDescription>Position your face within the frame to sign in.</CardDescription>
+          <CardTitle>{t('biometricSignIn')}</CardTitle>
+          <CardDescription>{t('biometricSignInDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
           <div className="relative aspect-square w-full overflow-hidden rounded-lg border bg-background">
@@ -127,19 +129,19 @@ export default function FaceLockPage() {
            {hasCameraPermission === false && (
               <Alert variant="destructive">
                 <XCircle className="h-4 w-4" />
-                <AlertTitle>Camera Access Required</AlertTitle>
+                <AlertTitle>{t('cameraAccessRequired')}</AlertTitle>
                 <AlertDescription>
-                  Please allow camera access in your browser to use this feature.
+                  {t('allowCameraAccess')}
                 </AlertDescription>
               </Alert>
             )}
 
           <Button onClick={handleScan} disabled={isScanning || hasCameraPermission === false} size="lg" className="w-full">
             <ScanFace className="mr-2 h-5 w-5" />
-            {isScanning ? 'Verifying...' : 'Scan Face'}
+            {isScanning ? t('verifying') : t('scanFace')}
           </Button>
           <Button variant="link" onClick={() => router.push('/')}>
-            Back to Login
+            {t('backToLogin')}
           </Button>
         </CardContent>
       </Card>

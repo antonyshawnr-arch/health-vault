@@ -1,11 +1,15 @@
+'use client';
+
 import { Phone, ShieldAlert, Hospital, PhoneCall } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { sampleMedicalRecords, sampleUser } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function EmergencyPage() {
+  const { t } = useTranslation();
   const lastVisitedHospital = sampleMedicalRecords[0]?.hospital || 'N/A';
 
   return (
@@ -15,50 +19,50 @@ export default function EmergencyPage() {
           <CardHeader className="bg-destructive text-destructive-foreground text-center p-4 rounded-t-lg">
             <div className="flex items-center justify-center gap-2">
               <ShieldAlert className="h-8 w-8" />
-              <CardTitle className="text-3xl font-bold">EMERGENCY INFORMATION</CardTitle>
+              <CardTitle className="text-3xl font-bold">{t('emergencyInformation')}</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-6 md:p-8 grid gap-6">
             <div className="text-center">
-              <p className="text-sm uppercase tracking-widest text-muted-foreground">Patient Name</p>
+              <p className="text-sm uppercase tracking-widest text-muted-foreground">{t('patientName')}</p>
               <p className="font-headline text-4xl font-bold">{sampleUser.name}</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-6 text-center">
               <div className="bg-muted p-4 rounded-lg">
-                <p className="text-sm uppercase tracking-widest text-muted-foreground">Blood Type</p>
+                <p className="text-sm uppercase tracking-widest text-muted-foreground">{t('bloodType')}</p>
                 <p className="text-7xl font-extrabold text-destructive">{sampleUser.bloodType}</p>
               </div>
               <div className="bg-muted p-4 rounded-lg">
-                 <p className="text-sm uppercase tracking-widest text-muted-foreground">Date of Birth</p>
+                 <p className="text-sm uppercase tracking-widest text-muted-foreground">{t('dob')}</p>
                 <p className="text-4xl font-bold">{sampleUser.dob}</p>
               </div>
             </div>
 
             <div>
-               <h3 className="font-headline font-semibold text-lg mb-2">Critical Information</h3>
+               <h3 className="font-headline font-semibold text-lg mb-2">{t('criticalInfo')}</h3>
               <div className="grid gap-2">
                   <div className="flex items-start gap-3">
-                    <div className="font-semibold text-muted-foreground w-28">Allergies:</div>
+                    <div className="font-semibold text-muted-foreground w-28">{t('allergies')}:</div>
                     <div className="flex flex-wrap gap-2">
                       {sampleUser.allergies.map(allergy => <Badge variant="destructive" key={allergy}>{allergy}</Badge>)}
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="font-semibold text-muted-foreground w-28">Conditions:</div>
+                    <div className="font-semibold text-muted-foreground w-28">{t('conditions')}:</div>
                     <div className="flex flex-wrap gap-2">
                       {sampleUser.conditions.map(condition => <Badge variant="secondary" key={condition}>{condition}</Badge>)}
                     </div>
                   </div>
                    <div className="flex items-start gap-3">
-                    <div className="font-semibold text-muted-foreground w-28">Medications:</div>
+                    <div className="font-semibold text-muted-foreground w-28">{t('medications')}:</div>
                     <p>{sampleUser.medications.join(', ')}</p>
                   </div>
               </div>
             </div>
             
             <div>
-              <h3 className="font-headline font-semibold text-lg mb-2 flex items-center gap-2"><Phone className="h-5 w-5" /> Emergency Contacts</h3>
+              <h3 className="font-headline font-semibold text-lg mb-2 flex items-center gap-2"><Phone className="h-5 w-5" /> {t('emergencyContacts')}</h3>
               <div className="grid gap-4">
                 {sampleUser.emergencyContacts.map(contact => (
                    <Card key={contact.phone} className="flex justify-between items-center p-4">
@@ -69,7 +73,7 @@ export default function EmergencyPage() {
                       <Button asChild variant="outline">
                         <Link href={`tel:${contact.phone}`}>
                           <PhoneCall className="mr-2 h-4 w-4"/>
-                          Call
+                          {t('call')}
                         </Link>
                       </Button>
                     </Card>
@@ -84,20 +88,20 @@ export default function EmergencyPage() {
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-destructive">
                     <PhoneCall className="h-6 w-6"/>
-                    <span>Emergency Services</span>
+                    <span>{t('emergencyServices')}</span>
                 </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4">
                  <Button asChild size="lg" variant="destructive" className="h-16 text-lg">
                     <Link href="tel:112">
                         <PhoneCall className="mr-4 h-6 w-6"/>
-                        Call Emergency Services (112)
+                        {t('callEmergencyServices')}
                     </Link>
                 </Button>
                  <Button asChild size="lg" variant="outline" className="h-16 text-lg">
                     <Link href={`tel:108`}>
                         <Hospital className="mr-4 h-6 w-6"/>
-                        Call Last Hospital: {lastVisitedHospital}
+                        {t('callLastHospital', { hospital: lastVisitedHospital })}
                     </Link>
                 </Button>
             </CardContent>
