@@ -1,7 +1,7 @@
 
 'use client';
 
-import { ArrowRight, FileText, Heart, Phone, AlertTriangle } from 'lucide-react';
+import { ArrowRight, FileText, Heart, Phone, AlertTriangle, Play, Loader2, Headphones } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
@@ -11,13 +11,17 @@ import { sampleMedicalRecords, sampleUser } from '@/lib/data';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
+import { getAudioHealthBriefing } from '@/ai/flows/audio-health-briefing';
 
 export default function DashboardPage() {
   const dashboardHeroImages = placeholderImages.filter(p => p.id.startsWith('dashboard-hero'));
   const { toast } = useToast();
   const { t } = useTranslation();
+
+  const [briefingAudio, setBriefingAudio] = useState<string | null>(null);
+  const [isGeneratingBriefing, setIsGeneratingBriefing] = useState(false);
 
   useEffect(() => {
     // Simulate a notification for a new sign-in
@@ -28,6 +32,28 @@ export default function DashboardPage() {
       action: <Button variant="secondary">Review Activity</Button>,
     });
   }, [toast]);
+
+  const handleGenerateBriefing = async () => {
+    setIsGeneratingBriefing(true);
+    setBriefingAudio(null);
+    try {
+      const result = await getAudioHealthBriefing({
+        userName: sampleUser.name,
+        location: 'Kochi, India',
+        recentActivity: `Your last medical record was a ${sampleMedicalRecords[0].type} on ${sampleMedicalRecords[0].date}.`,
+      });
+      setBriefingAudio(result.audioDataUri);
+    } catch (error) {
+      console.error('Failed to generate audio briefing:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Briefing Failed',
+        description: 'Could not generate your audio health briefing at this time.',
+      });
+    } finally {
+      setIsGeneratingBriefing(false);
+    }
+  };
 
 
   return (
@@ -63,26 +89,29 @@ export default function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Heart className="h-5 w-5 text-primary" />
-              <span>{t('vitals')}</span>
+              <Headphones className="h-5 w-5 text-primary" />
+              <span>Daily Briefing</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('bloodType')}</span>
-              <span className="font-bold">{sampleUser.bloodType}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('allergies')}</span>
-              <span className="font-medium text-right">{sampleUser.allergies.join(', ')}</span>
-            </div>
-             <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('conditions')}</span>
-              <span className="font-medium">{sampleUser.conditions.join(', ')}</span>
-            </div>
+          <CardContent className="flex flex-col items-center justify-center h-full gap-4">
+            {briefingAudio && !isGeneratingBriefing ? (
+               <audio controls src={briefingAudio} className="w-full" />
+            ) : (
+               <p className="text-sm text-muted-foreground text-center">Get a personalized audio summary of your day.</p>
+            )}
           </CardContent>
+          <CardFooter>
+            <Button className="w-full" onClick={handleGenerateBriefing} disabled={isGeneratingBriefing}>
+              {isGeneratingBriefing ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <Play className="mr-2 h-4 w-4" />
+              )}
+              {isGeneratingBriefing ? 'Generating...' : 'Play My Briefing'}
+            </Button>
+          </CardFooter>
         </Card>
-
+        
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -105,7 +134,30 @@ export default function DashboardPage() {
         </Card>
       </div>
       
-      <Card className="lg:col-span-2 xl:col-span-3">
+      <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Heart className="h-5 w-5 text-primary" />
+              <span>{t('vitals')}</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-sm">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">{t('bloodType')}</span>
+              <span className="font-bold">{sampleUser.bloodType}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">{t('allergies')}</span>
+              <span className="font-medium text-right">{sampleUser.allergies.join(', ')}</span>
+            </div>
+             <div className="flex justify-between">
+              <span className="text-muted-foreground">{t('conditions')}</span>
+              <span className="font-medium">{sampleUser.conditions.join(', ')}</span>
+            </div>
+          </CardContent>
+        </Card>
+
+      <Card className="lg:col-span-1 xl:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" />
