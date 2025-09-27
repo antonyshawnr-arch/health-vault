@@ -1,3 +1,4 @@
+
 {
   "language": "மொழி",
   "appTitle": "ஹெல்த் வால்ட்",
@@ -158,5 +159,15 @@
   "verifying": "சரிபார்க்கிறது...",
   "backToLogin": "உள்நுழைவுக்குத் திரும்பு",
   "loginFailed": "உள்நுழைவு தோல்வியுற்றது",
-  "loginFailedDescription": "தவறான பயனர் ஐடி அல்லது கடவுச்சொல். மீண்டும் முயலவும்."
+  "loginFailedDescription": "தவறான பயனர் ஐடி அல்லது கடவுச்சொல். மீண்டும் முயலவும்.",
+  "manageProfile": "உங்கள் தனிப்பட்ட மற்றும் மருத்துவ தகவல்களை நிர்வகிக்கவும்.",
+  "editProfile": "சுயவிவரத்தைத் திருத்து",
+  "saveChanges": "மாற்றங்களைச் சேமிக்கவும்",
+  "personalInformation": "தனிப்பட்ட தகவல்",
+  "medicalInformation": "மருத்துவ தகவல்",
+  "relationship": "உறவு",
+  "phone": "தொலைபேசி",
+  "addEmergencyContact": "அவசர தொடர்பைச் சேர்",
+  "profileUpdated": "சுயவிவரம் புதுப்பிக்கப்பட்டது",
+  "profileUpdatedDescription": "உங்கள் தகவல் வெற்றிகரமாக சேமிக்கப்பட்டது."
 }

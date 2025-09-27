@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -40,7 +41,7 @@ const getPageTitle = (pathname: string, t: (key: string) => string) => {
     case 'payment': return t('payment');
     case 'health-tips': return t('healthTips');
     case 'record-analyzer': return t('recordAnalyzer');
-    case 'face-lock': return t('faceLock');
+    case 'profile': return t('profile');
     case 'emergency': return t('emergency');
     default:
       if (pathname.includes('/telemedicine/')) return t('videoCall');
@@ -119,9 +120,11 @@ export function AppHeader() {
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>{t('myAccount')}</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <User className="mr-2 h-4 w-4" />
-            {t('profile')}
+          <DropdownMenuItem asChild>
+            <Link href="/profile">
+              <User className="mr-2 h-4 w-4" />
+              {t('profile')}
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />

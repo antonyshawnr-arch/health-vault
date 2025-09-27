@@ -1,6 +1,7 @@
+
 'use client';
 
-import { LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren, HandHeart, CreditCard } from 'lucide-react';
+import { LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren, HandHeart, CreditCard, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -24,6 +25,7 @@ export function AppSidebarNav() {
     { href: '/payment', icon: CreditCard, label: t('payment') },
     { href: '/health-tips', icon: Lightbulb, label: t('healthTips') },
     { href: '/record-analyzer', icon: ClipboardCheck, label: t('recordAnalyzer') },
+    { href: '/profile', icon: User, label: t('profile') },
   ];
 
   const emergencyNavItem = { href: '/emergency', icon: Siren, label: t('emergency') };

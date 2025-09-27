@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -5,7 +6,7 @@ import {
   FileText,
   Stethoscope,
   Siren,
-  CreditCard,
+  User,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -20,7 +21,7 @@ export function AppBottomNav() {
     { href: '/dashboard', icon: LayoutDashboard, label: t('dashboard') },
     { href: '/records', icon: FileText, label: t('medicalRecords') },
     { href: '/telemedicine', icon: Stethoscope, label: t('consult') },
-    { href: '/payment', icon: CreditCard, label: t('payment') },
+    { href: '/profile', icon: User, label: t('profile') },
     { href: '/emergency', icon: Siren, label: t('emergency') },
   ];
 

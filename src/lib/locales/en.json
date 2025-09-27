@@ -1,3 +1,4 @@
+
 {
   "language": "Language",
   "appTitle": "Health Vault",
@@ -158,5 +159,15 @@
   "verifying": "Verifying...",
   "backToLogin": "Back to Login",
   "loginFailed": "Login Failed",
-  "loginFailedDescription": "Invalid User ID or Password. Please try again."
+  "loginFailedDescription": "Invalid User ID or Password. Please try again.",
+  "manageProfile": "Manage your personal and medical information.",
+  "editProfile": "Edit Profile",
+  "saveChanges": "Save Changes",
+  "personalInformation": "Personal Information",
+  "medicalInformation": "Medical Information",
+  "relationship": "Relationship",
+  "phone": "Phone",
+  "addEmergencyContact": "Add Emergency Contact",
+  "profileUpdated": "Profile Updated",
+  "profileUpdatedDescription": "Your information has been successfully saved."
 }
