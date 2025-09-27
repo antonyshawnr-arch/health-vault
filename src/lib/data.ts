@@ -1,4 +1,7 @@
+
 export type User = {
+  id: string;
+  password?: string;
   name: string;
   dob: string;
   bloodType: string;
@@ -30,6 +33,8 @@ export type Doctor = {
 };
 
 export const sampleUser: User = {
+  id: '1234567890',
+  password: 'password123',
   name: 'Priya Sharma',
   dob: '15 Aug 1995',
   bloodType: 'O+',

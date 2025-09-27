@@ -1,7 +1,10 @@
+
 'use client';
 
-import { Fingerprint, Hospital, Languages } from 'lucide-react';
+import { Fingerprint, Hospital, Languages, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 import { HealthVaultLogo } from '@/components/health-vault-logo';
 import { Button } from '@/components/ui/button';
@@ -10,11 +13,37 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
+import { sampleUser } from '@/lib/data';
 
 
 export default function LoginPage() {
   const { t, setLanguage } = useTranslation();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const [userId, setUserId] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handlePatientLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    setTimeout(() => {
+      if (userId === sampleUser.id && password === sampleUser.password) {
+        router.push('/dashboard');
+      } else {
+        toast({
+          variant: 'destructive',
+          title: t('loginFailed'),
+          description: t('loginFailedDescription'),
+        });
+      }
+      setIsLoading(false);
+    }, 1000);
+  };
 
   return (
     <main className="relative flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
@@ -51,15 +80,19 @@ export default function LoginPage() {
               <TabsTrigger value="patient">{t('patient')}</TabsTrigger>
               <TabsTrigger value="hospital">{t('hospital')}</TabsTrigger>
             </TabsList>
-            <TabsContent value="patient" className="grid gap-4 pt-4">
+            <TabsContent value="patient" className="pt-4">
+              <form onSubmit={handlePatientLogin} className="grid gap-4">
                 <div className="grid gap-2">
                   <Label htmlFor="id">{t('userIdLabel')}</Label>
-                  <Input id="id" type="text" placeholder={t('userIdPlaceholder')} required />
+                  <Input id="id" type="text" placeholder={t('userIdPlaceholder')} required value={userId} onChange={(e) => setUserId(e.target.value)} />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="password">{t('passwordLabel')}</Label>
-                  <Input id="password" type="password" required />
+                  <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
+                 <Button type="submit" className="w-full mt-2" disabled={isLoading}>
+                    {isLoading ? <Loader2 className="animate-spin" /> : t('signIn')}
+                </Button>
                 <div className="relative my-2">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />
@@ -74,9 +107,7 @@ export default function LoginPage() {
                     {t('signInBiometrics')}
                   </Button>
                 </Link>
-                <Link href="/dashboard" className="w-full">
-                    <Button className="w-full">{t('signIn')}</Button>
-                </Link>
+              </form>
             </TabsContent>
             <TabsContent value="hospital" className="grid gap-4 pt-4">
                  <div className="grid gap-2">

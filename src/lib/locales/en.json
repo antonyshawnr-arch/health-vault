@@ -156,5 +156,7 @@
   "cameraRequiredForFaceLock": "Camera access is required for face lock.",
   "scanFace": "Scan Face",
   "verifying": "Verifying...",
-  "backToLogin": "Back to Login"
+  "backToLogin": "Back to Login",
+  "loginFailed": "Login Failed",
+  "loginFailedDescription": "Invalid User ID or Password. Please try again."
 }
