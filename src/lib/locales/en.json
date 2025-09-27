@@ -169,5 +169,11 @@
   "phone": "Phone",
   "addEmergencyContact": "Add Emergency Contact",
   "profileUpdated": "Profile Updated",
-  "profileUpdatedDescription": "Your information has been successfully saved."
+  "profileUpdatedDescription": "Your information has been successfully saved.",
+  "appearance": "Appearance",
+  "appearanceDescription": "Customize the look and feel of the application.",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "languageDescription": "Choose the language for the application."
 }

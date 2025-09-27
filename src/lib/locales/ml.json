@@ -169,5 +169,11 @@
   "phone": "ഫോൺ",
   "addEmergencyContact": "അടിയന്തര കോൺടാക്റ്റ് ചേർക്കുക",
   "profileUpdated": "പ്രൊഫൈൽ അപ്ഡേറ്റ് ചെയ്തു",
-  "profileUpdatedDescription": "നിങ്ങളുടെ വിവരങ്ങൾ വിജയകരമായി സംരക്ഷിച്ചു."
+  "profileUpdatedDescription": "നിങ്ങളുടെ വിവരങ്ങൾ വിജയകരമായി സംരക്ഷിച്ചു.",
+  "appearance": "രൂപഭാവം",
+  "appearanceDescription": "അപ്ലിക്കേഷന്റെ രൂപവും ഭാവവും ഇഷ്ടാനുസൃതമാക്കുക.",
+  "light": "ലൈറ്റ്",
+  "dark": "ഡാർക്ക്",
+  "system": "സിസ്റ്റം",
+  "languageDescription": "അപ്ലിക്കേഷനായി ഭാഷ തിരഞ്ഞെടുക്കുക."
 }

@@ -42,6 +42,7 @@ const getPageTitle = (pathname: string, t: (key: string) => string) => {
     case 'health-tips': return t('healthTips');
     case 'record-analyzer': return t('recordAnalyzer');
     case 'profile': return t('profile');
+    case 'settings': return t('settings');
     case 'emergency': return t('emergency');
     default:
       if (pathname.includes('/telemedicine/')) return t('videoCall');
@@ -126,9 +127,11 @@ export function AppHeader() {
               {t('profile')}
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Settings className="mr-2 h-4 w-4" />
-            {t('settings')}
+          <DropdownMenuItem asChild>
+            <Link href="/settings">
+              <Settings className="mr-2 h-4 w-4" />
+              {t('settings')}
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
