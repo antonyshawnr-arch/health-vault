@@ -11,6 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
+        'body-ml': ['Manjari', 'sans-serif'],
+        'body-ta': ['Hind Madurai', 'sans-serif'],
         headline: ['Playfair Display', 'serif'],
         code: ['monospace'],
       },

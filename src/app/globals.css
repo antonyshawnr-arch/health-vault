@@ -81,6 +81,16 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  .font-lang-en {
+    @apply font-body;
+  }
+  .font-lang-ml {
+    @apply font-body-ml;
+  }
+  .font-lang-ta {
+    @apply font-body-ta;
+  }
 }
 
 @layer utilities {
