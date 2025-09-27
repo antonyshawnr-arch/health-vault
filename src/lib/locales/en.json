@@ -1,0 +1,19 @@
+{
+  "language": "Language",
+  "appTitle": "Health Vault",
+  "appSubtitle": "Your Digital Key to Better Health",
+  "welcomeBack": "Welcome Back",
+  "signInDescription": "Sign in to access your digital health passport.",
+  "patient": "Patient",
+  "hospital": "Hospital",
+  "userIdLabel": "User ID",
+  "userIdPlaceholder": "e.g. Passport or Aadhaar No.",
+  "passwordLabel": "Password",
+  "or": "Or",
+  "signInBiometrics": "Sign in with Biometrics",
+  "signIn": "Sign In",
+  "hospitalIdLabel": "Hospital ID",
+  "hospitalIdPlaceholder": "Enter your hospital ID",
+  "signInAsHospital": "Sign In as Hospital",
+  "hospitalAccessContact": "Contact administrator for hospital access."
+}

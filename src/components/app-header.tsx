@@ -28,6 +28,7 @@ import { sampleUser } from '@/lib/data';
 
 import { placeholderImages } from '@/lib/placeholder-images';
 import { HealthVaultLogo } from './health-vault-logo';
+import { useTranslation } from '@/hooks/use-translation';
 
 const getPageTitle = (pathname: string) => {
   const segment = pathname.split('/').pop();
@@ -41,6 +42,7 @@ export function AppHeader() {
   const pageTitle = getPageTitle(pathname);
   const { setTheme, theme } = useTheme()
   const userAvatar = placeholderImages.find(p => p.id === 'user-avatar');
+  const { t, setLanguage } = useTranslation();
 
 
   return (
@@ -61,10 +63,10 @@ export function AppHeader() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Language</DropdownMenuLabel>
-          <DropdownMenuItem>English</DropdownMenuItem>
-          <DropdownMenuItem>മലയാളം (Malayalam)</DropdownMenuItem>
-          <DropdownMenuItem>தமிழ் (Tamil)</DropdownMenuItem>
+          <DropdownMenuLabel>{t('language')}</DropdownMenuLabel>
+          <DropdownMenuItem onSelect={() => setLanguage('en')}>English</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setLanguage('ml')}>മലയാളം (Malayalam)</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setLanguage('ta')}>தமிழ் (Tamil)</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
