@@ -23,8 +23,8 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
 
-  const [userId, setUserId] = useState('');
-  const [password, setPassword] = useState('');
+  const [userId, setUserId] = useState(sampleUser.id);
+  const [password, setPassword] = useState(sampleUser.password || '');
   const [isLoading, setIsLoading] = useState(false);
 
   const handlePatientLogin = (e: React.FormEvent) => {
