@@ -66,7 +66,7 @@ export default function LoginPage() {
        <div className="login-background absolute inset-0 z-0" />
       <div className="z-10 mb-4 flex flex-col items-center gap-3 text-foreground">
         <HealthVaultLogo />
-        <h1 className="font-headline text-3xl font-bold tracking-tight">{t('appTitle')}</h1>
+        <h1 className="font-headline text-3xl font-bold tracking-tight">CareCloud Passport</h1>
         <p className="text-sm text-muted-foreground">{t('appSubtitle')}</p>
       </div>
       <Card className="z-10 w-full max-w-lg shadow-lg">

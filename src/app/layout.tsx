@@ -5,8 +5,8 @@ import './globals.css';
 import { LanguageProvider } from '@/contexts/language-context';
 
 export const metadata: Metadata = {
-  title: 'Health Vault',
-  description: 'Your secure digital health vault.',
+  title: 'CareCloud Passport',
+  description: 'A secure digital health passport for migrant populations to ensure fair healthcare access and enhance public health surveillance.',
   manifest: '/manifest.json',
 };
 
