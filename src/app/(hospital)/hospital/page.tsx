@@ -1,30 +1,34 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, User, FilePlus, Upload, FileText, ChevronRight, AlertCircle, Loader2, UserPlus } from 'lucide-react';
+import { Search, User, FilePlus, Upload, FileText, ChevronRight, AlertCircle, Loader2, UserPlus, Sparkles, Languages, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { sampleUser, sampleMedicalRecords } from '@/lib/data';
 import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import Link from 'next/link';
 import { useTranslation } from '@/hooks/use-translation';
+import { getPersonalizedHealthTips } from '@/ai/flows/personalized-health-tips';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function HospitalPage() {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchedPatient, setSearchedPatient] = useState<typeof sampleUser | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [aiInsights, setAiInsights] = useState<string[]>([]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
     setSearchedPatient(null);
+    setAiInsights([]);
 
     // Simulate API call
     setTimeout(() => {
@@ -35,6 +39,23 @@ export default function HospitalPage() {
       }
       setIsLoading(false);
     }, 1500);
+  };
+
+  const generateAiInsights = async () => {
+    if (!searchedPatient) return;
+    setIsAnalyzing(true);
+    try {
+      const result = await getPersonalizedHealthTips({
+        medicalHistory: `Patient has ${searchedPatient.conditions.join(', ')}. Allergies: ${searchedPatient.allergies.join(', ')}.`,
+        currentHealthData: "Provider is seeking cultural and clinical insights for migrant care.",
+        location: "Kochi, Kerala (Migrant from North India)",
+      });
+      setAiInsights(result.healthTips);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   return (
@@ -88,64 +109,148 @@ export default function HospitalPage() {
       )}
 
       {searchedPatient && (
-        <Card>
+        <Card className="border-primary/20 shadow-lg">
           <CardHeader>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <CardTitle className="flex items-center gap-3">
+                <CardTitle className="flex items-center gap-3 text-2xl">
                   <User className="h-6 w-6 text-primary" />
                   <span>{searchedPatient.name}</span>
+                  <Badge variant="outline" className="ml-2 bg-primary/5">{t('migrantWorker')}</Badge>
                 </CardTitle>
-                <CardDescription>
-                  {t('dob')}: {searchedPatient.dob} | {t('bloodType')}: <span className="font-bold">{searchedPatient.bloodType}</span>
+                <CardDescription className="text-base">
+                  {t('dob')}: {searchedPatient.dob} | {t('bloodType')}: <span className="font-bold text-primary">{searchedPatient.bloodType}</span>
                 </CardDescription>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Dialog>
                   <DialogTrigger asChild>
-                    <Button variant="outline">
+                    <Button variant="outline" size="sm">
+                      <Sparkles className="mr-2 h-4 w-4 text-primary" />
+                      {t('aiCareInsights')}
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-2xl">
+                    <DialogHeader>
+                      <DialogTitle className="flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-primary" />
+                        {t('aiMigrantCareAssistant')}
+                      </DialogTitle>
+                      <DialogDescription>
+                        {t('aiInsightsDescription')}
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                      {aiInsights.length === 0 && !isAnalyzing && (
+                        <div className="text-center py-8">
+                          <Info className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                          <p className="text-muted-foreground">{t('generateToViewInsights')}</p>
+                          <Button onClick={generateAiInsights} className="mt-4">
+                            {t('generateInsights')}
+                          </Button>
+                        </div>
+                      )}
+                      {isAnalyzing && (
+                        <div className="space-y-4">
+                          <Skeleton className="h-20 w-full" />
+                          <Skeleton className="h-20 w-full" />
+                          <Skeleton className="h-20 w-full" />
+                        </div>
+                      )}
+                      {aiInsights.length > 0 && (
+                        <div className="grid gap-4">
+                          {aiInsights.map((insight, i) => (
+                            <div key={i} className="flex gap-4 p-4 rounded-lg bg-primary/5 border border-primary/10">
+                              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span className="text-primary text-xs font-bold">{i + 1}</span>
+                              </div>
+                              <p className="text-sm leading-relaxed">{insight}</p>
+                            </div>
+                          ))}
+                          <Button variant="outline" onClick={generateAiInsights} disabled={isAnalyzing}>
+                            {t('regenerate')}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  </DialogContent>
+                </Dialog>
+
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" size="sm">
                       <FilePlus className="mr-2 h-4 w-4" /> {t('addRecord')}
                     </Button>
                   </DialogTrigger>
                   <AddRecordDialog />
                 </Dialog>
 
-                <Button disabled>
+                <Button variant="secondary" size="sm">
                   <Upload className="mr-2 h-4 w-4" /> {t('uploadDocument')}
                 </Button>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="grid gap-4">
-            <div>
-              <h3 className="text-sm font-medium text-muted-foreground mb-2">{t('keyInformation')}</h3>
-              <div className="flex flex-wrap gap-2">
-                 <div className="text-sm">
-                  <span className="font-semibold">{t('allergies')}: </span> 
-                  {searchedPatient.allergies.map(a => <Badge variant="secondary" key={a}>{a}</Badge>)}
-                 </div>
-                 <div className="text-sm">
-                   <span className="font-semibold">{t('conditions')}: </span>
-                   {searchedPatient.conditions.map(c => <Badge variant="outline" key={c}>{c}</Badge>)}
-                 </div>
-              </div>
+          <CardContent className="grid gap-6">
+            <div className="grid md:grid-cols-3 gap-4">
+              <Card className="bg-muted/30">
+                <CardHeader className="p-4 pb-2">
+                  <CardTitle className="text-sm font-medium flex items-center gap-2">
+                    <AlertCircle className="h-4 w-4 text-destructive" />
+                    {t('allergies')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                   <div className="flex flex-wrap gap-1">
+                    {searchedPatient.allergies.map(a => <Badge variant="destructive" key={a} className="text-[10px]">{a}</Badge>)}
+                   </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-muted/30">
+                <CardHeader className="p-4 pb-2">
+                  <CardTitle className="text-sm font-medium flex items-center gap-2">
+                    <Info className="h-4 w-4 text-blue-500" />
+                    {t('conditions')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                   <div className="flex flex-wrap gap-1">
+                    {searchedPatient.conditions.map(c => <Badge variant="secondary" key={c} className="text-[10px]">{c}</Badge>)}
+                   </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-muted/30">
+                <CardHeader className="p-4 pb-2">
+                  <CardTitle className="text-sm font-medium flex items-center gap-2">
+                    <Languages className="h-4 w-4 text-primary" />
+                    {t('languagePreference')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                   <p className="text-sm font-bold">Hindi / English</p>
+                   <p className="text-[10px] text-muted-foreground">{t('translatorRecommended')}</p>
+                </CardContent>
+              </Card>
             </div>
 
             <div>
-              <h3 className="text-sm font-medium text-muted-foreground mb-2">{t('medicalHistory')}</h3>
-              <div className="border rounded-lg">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+                <FileText className="h-4 w-4" />
+                {t('medicalHistory')}
+              </h3>
+              <div className="border rounded-lg overflow-hidden">
                 {sampleMedicalRecords.map((record, index) => (
-                  <div key={record.id} className={`flex items-center justify-between p-4 text-sm ${index < sampleMedicalRecords.length - 1 ? 'border-b' : ''}`}>
+                  <div key={record.id} className={`flex items-center justify-between p-4 text-sm hover:bg-muted/20 transition-colors ${index < sampleMedicalRecords.length - 1 ? 'border-b' : ''}`}>
                     <div className="flex items-center gap-3">
                       <FileText className="h-5 w-5 text-muted-foreground" />
                       <div>
-                        <p className="font-medium">{record.title}</p>
+                        <p className="font-semibold">{record.title}</p>
                         <p className="text-xs text-muted-foreground">{record.doctor} at {record.hospital}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                        <Badge variant={record.type === 'Lab Report' ? 'default' : record.type === 'Prescription' ? 'destructive' : 'secondary'}>{record.type}</Badge>
-                      <span className="w-24 text-right text-muted-foreground">{record.date}</span>
+                      <span className="w-24 text-right text-muted-foreground tabular-nums">{record.date}</span>
                       <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </div>
                   </div>
@@ -184,7 +289,7 @@ function AddRecordDialog() {
           <Textarea id="record-notes" placeholder={t('notesContentPlaceholder')} rows={6} />
         </div>
       </div>
-       <CardFooter>
+       <CardFooter className="px-0">
           <Button type="submit" className="w-full">{t('saveRecord')}</Button>
         </CardFooter>
     </DialogContent>
@@ -196,10 +301,7 @@ function RegisterPatientDialog() {
   const { t } = useTranslation();
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would handle form submission to your backend here.
-    // For this prototype, we can just log to console and maybe show a success toast.
     console.log('Patient registration submitted');
-    // Here you would likely close the dialog. We'll leave it for the user to close for now.
   };
 
   return (

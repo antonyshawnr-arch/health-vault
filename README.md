@@ -1,24 +1,31 @@
 # Health Vault: CareCloud Passport
 
-## The Problem
+## The Problem: Fragmented Health Data for Vulnerable Populations
 
-Kerala hosts a significant migrant population who often lack access to comprehensive and portable health record systems. This fragmentation of medical data not only hinders their ability to receive continuous and fair healthcare but also poses public health challenges, including the risk of infectious disease transmission. Without a unified system, public health surveillance and disease elimination efforts are compromised.
+Kerala hosts a significant migrant population that often lacks access to comprehensive and portable health record systems. This fragmentation of medical data not only hinders individual care but also poses a serious public health risk. Migrants can unintentionally serve as carriers for infectious diseases, making public health surveillance and disease elimination efforts difficult to coordinate.
 
-## The Solution: A Digital Health Passport
+## The Solution: A Digital Health Passport for All
 
-Health Vault (CareCloud Passport) is a dedicated software solution designed to address this critical gap. By providing a secure, multilingual, and intelligent digital health passport, we aim to:
+Health Vault (CareCloud Passport) is an intelligent software solution designed to bridge this gap. By providing a secure, multilingual, and AI-powered digital health passport, we aim to:
 
--   **Empower Migrants:** Give individuals control over their health records, ensuring they have access to their medical history anywhere, anytime.
--   **Enhance Public Health:** Create a system that supports public health surveillance, helps prevent the transmission of infectious diseases, and assists in disease elimination efforts.
--   **Ensure Fair Access:** Promote fair and impartial healthcare access for everyone, regardless of their origin.
+-   **Empower Individuals:** Give migrants ownership of their health records, ensuring continuous care across borders.
+-   **Strengthen Public Health:** Enable better surveillance and prevention of infectious disease transmission.
+-   **Ensure Healthcare Equity:** Promote fair and impartial healthcare access for everyone, regardless of origin or language.
 
-This project directly supports the achievement of Sustainable Development Goals (SDGs) by leveraging technology to improve health outcomes and reduce inequality.
+## Key Features
 
-## About This Prototype
+-   **Unified Health Dashboard:** A single source of truth for vitals, conditions, and records.
+-   **One-Tap Emergency View:** High-visibility critical data for first responders.
+-   **AI Migrant Care Assistant:** Providing clinicians with cultural and epidemiological insights for migrant patients.
+-   **Personalized AI Wellness:** Proactive health tips and daily audio briefings.
+-   **Full Multilingual Support:** Localized in English, Malayalam, and Tamil.
 
-This is a Next.js application built in Firebase Studio. It demonstrates the core features of the Health Vault concept, including:
+## Technical Approach
 
--   A secure patient and hospital portal.
--   A centralized health dashboard and emergency view.
--   Full multilingual support (English, Malayalam, Tamil).
--   AI-powered features for personalized health tips, record analysis, and audio health briefings.
+Health Vault is built on a modern, high-performance stack:
+-   **Framework:** Next.js 14 with React Server Components for maximum speed.
+-   **UI/UX:** ShadCN UI & Tailwind CSS for a polished, responsive design.
+-   **AI Intelligence:** Powered by Google's Gemini Models via Genkit.
+-   **Backend:** Serverless architecture with Firebase App Hosting.
+
+This prototype demonstrates how technology can support Sustainable Development Goals (SDGs) by improving health outcomes and reducing inequality.

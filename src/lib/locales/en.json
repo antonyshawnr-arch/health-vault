@@ -1,4 +1,3 @@
-
 {
   "language": "Language",
   "appTitle": "Health Vault",
@@ -175,5 +174,14 @@
   "light": "Light",
   "dark": "Dark",
   "system": "System",
-  "languageDescription": "Choose the language for the application."
+  "languageDescription": "Choose the language for the application.",
+  "aiCareInsights": "AI Care Insights",
+  "aiMigrantCareAssistant": "AI Migrant Care Assistant",
+  "aiInsightsDescription": "Generate specialized insights for providing culturally and clinically appropriate care for migrant patients.",
+  "generateInsights": "Generate Insights",
+  "generateToViewInsights": "Click generate to view AI-powered migrant care considerations.",
+  "regenerate": "Regenerate Insights",
+  "migrantWorker": "Migrant Worker",
+  "languagePreference": "Language Preference",
+  "translatorRecommended": "Professional translator recommended for clinical history."
 }
