@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Fingerprint, Hospital, Languages, Loader2 } from 'lucide-react';
@@ -16,7 +15,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import { sampleUser } from '@/lib/data';
-
 
 export default function LoginPage() {
   const { t, setLanguage } = useTranslation();
@@ -65,7 +63,7 @@ export default function LoginPage() {
         </div>
        <div className="login-background absolute inset-0 z-0" />
       <div className="z-10 mb-4 flex flex-col items-center gap-3 text-foreground">
-        <HealthVaultLogo />
+        <HealthVaultLogo className="h-20 w-20" />
         <h1 className="font-headline text-3xl font-bold tracking-tight">CareCloud Passport</h1>
         <p className="text-sm text-muted-foreground">{t('appSubtitle')}</p>
       </div>

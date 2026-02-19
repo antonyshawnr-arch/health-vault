@@ -47,10 +47,9 @@ const prompt = ai.definePrompt({
   Current Health Data: {{{currentHealthData}}}
   Location: {{{location}}}
 
-  Provide a list of actionable and relevant health tips that the user can follow to improve their health and well-being in their new environment. Consider local health risks, common migrant health issues, and cultural factors.
+  Provide a list of actionable and relevant health tips that the user can follow to improve their health and well-being in their new environment. Consider local health risks (like regional infectious diseases), common migrant health issues (nutrition, transition stress), and cultural factors.
 
-  Format the tips as a list of strings.
-  `,
+  Format the tips as a list of strings. Keep them practical and supportive.`,
 });
 
 const personalizedHealthTipsFlow = ai.defineFlow(
