@@ -2,16 +2,12 @@
 
 /**
  * @fileOverview Generates a personalized audio health briefing for the user.
- *
- * - getAudioHealthBriefing - A function that generates a text summary and converts it to speech.
- * - AudioHealthBriefingInput - The input type for the getAudioHealthBriefing function.
- * - AudioHealthBriefingOutput - The return type for the getAudioHealthBriefing function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'zod';
 import wav from 'wav';
-import {googleAI} from '@genkit-ai/googleai';
+import {googleAI} from '@genkit-ai/google-genai';
 
 const AudioHealthBriefingInputSchema = z.object({
   userName: z.string().describe('The name of the user.'),
@@ -28,7 +24,7 @@ const AudioHealthBriefingOutputSchema = z.object({
   audioDataUri: z
     .string()
     .describe(
-      "The generated audio as a data URI in WAV format. Format: 'data:audio/wav;base64,<encoded_data>'"
+      "The generated audio as a data URI in WAV format."
     ),
 });
 export type AudioHealthBriefingOutput = z.infer<
@@ -62,10 +58,8 @@ const audioHealthBriefingFlow = ai.defineFlow(
     outputSchema: AudioHealthBriefingOutputSchema,
   },
   async input => {
-    // 1. Generate the text script
     const {text: script} = await textGenerationPrompt(input);
 
-    // 2. Convert the script to speech
     const {media} = await ai.generate({
       model: googleAI.model('gemini-2.5-flash-preview-tts'),
       config: {
@@ -83,7 +77,6 @@ const audioHealthBriefingFlow = ai.defineFlow(
       throw new Error('Audio generation failed.');
     }
 
-    // 3. Convert the raw PCM audio to WAV format
     const pcmBuffer = Buffer.from(
       media.url.substring(media.url.indexOf(',') + 1),
       'base64'
@@ -96,7 +89,6 @@ const audioHealthBriefingFlow = ai.defineFlow(
   }
 );
 
-// Helper function to convert raw PCM audio buffer to a WAV buffer
 async function toWav(
   pcmData: Buffer,
   channels = 1,

@@ -1,7 +1,6 @@
-
 'use client';
 
-import { ArrowRight, FileText, Heart, Phone, AlertTriangle, Play, Loader2, Headphones } from 'lucide-react';
+import { ArrowRight, FileText, Heart, Phone, Play, Loader2, Headphones } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
@@ -24,12 +23,11 @@ export default function DashboardPage() {
   const [isGeneratingBriefing, setIsGeneratingBriefing] = useState(false);
 
   useEffect(() => {
-    // Simulate a notification for a new sign-in
     toast({
       variant: 'destructive',
-      title: 'New Sign-In Alert',
-      description: 'Your account was just accessed from a new device in Kochi, India.',
-      action: <Button variant="secondary">Review Activity</Button>,
+      title: 'Security Alert',
+      description: 'New login detected from Kochi, Kerala.',
+      action: <Button variant="secondary">Verify</Button>,
     });
   }, [toast]);
 
@@ -40,21 +38,20 @@ export default function DashboardPage() {
       const result = await getAudioHealthBriefing({
         userName: sampleUser.name,
         location: 'Kochi, India',
-        recentActivity: `Your last medical record was a ${sampleMedicalRecords[0].type} on ${sampleMedicalRecords[0].date}.`,
+        recentActivity: `Last checkup was on ${sampleMedicalRecords[0].date}.`,
       });
       setBriefingAudio(result.audioDataUri);
     } catch (error) {
       console.error('Failed to generate audio briefing:', error);
       toast({
         variant: 'destructive',
-        title: 'Briefing Failed',
-        description: 'Could not generate your audio health briefing at this time.',
+        title: 'Error',
+        description: 'Briefing generation failed.',
       });
     } finally {
       setIsGeneratingBriefing(false);
     }
   };
-
 
   return (
     <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
@@ -62,9 +59,7 @@ export default function DashboardPage() {
         <Card className="sm:col-span-2 md:col-span-2 lg:col-span-1 xl:col-span-2">
           <CardHeader className="pb-4">
             <CardTitle>{t('welcome')}, {sampleUser.name}!</CardTitle>
-            <CardDescription>
-              {t('healthHubDescription')}
-            </CardDescription>
+            <CardDescription>{t('healthHubDescription')}</CardDescription>
           </CardHeader>
           <CardContent>
             <Carousel opts={{ loop: true }} className="w-full">
@@ -77,7 +72,6 @@ export default function DashboardPage() {
                       height="400"
                       src={img.imageUrl}
                       width={800}
-                      data-ai-hint={img.imageHint}
                     />
                   </CarouselItem>
                 ))}
@@ -90,24 +84,20 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Headphones className="h-5 w-5 text-primary" />
-              <span>Daily Briefing</span>
+              <span>Daily Audio Briefing</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col items-center justify-center h-full gap-4">
+          <CardContent className="flex flex-col items-center justify-center min-h-[120px] gap-4">
             {briefingAudio && !isGeneratingBriefing ? (
                <audio controls src={briefingAudio} className="w-full" />
             ) : (
-               <p className="text-sm text-muted-foreground text-center">Get a personalized audio summary of your day.</p>
+               <p className="text-sm text-muted-foreground text-center">AI-generated health summary for today.</p>
             )}
           </CardContent>
           <CardFooter>
             <Button className="w-full" onClick={handleGenerateBriefing} disabled={isGeneratingBriefing}>
-              {isGeneratingBriefing ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Play className="mr-2 h-4 w-4" />
-              )}
-              {isGeneratingBriefing ? 'Generating...' : 'Play My Briefing'}
+              {isGeneratingBriefing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+              {isGeneratingBriefing ? 'Generating...' : 'Play Briefing'}
             </Button>
           </CardFooter>
         </Card>
@@ -120,15 +110,12 @@ export default function DashboardPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground mb-2">{t('primaryContact')}</p>
             <div className="font-semibold">{sampleUser.emergencyContacts[0].name}</div>
             <div className="text-xs text-muted-foreground">{sampleUser.emergencyContacts[0].relationship}</div>
           </CardContent>
           <CardFooter>
             <Link href="/emergency" className="w-full">
-              <Button variant="destructive" className="w-full text-base" size="lg">
-                {t('goToEmergencyView')}
-              </Button>
+              <Button variant="destructive" className="w-full">{t('goToEmergencyView')}</Button>
             </Link>
           </CardFooter>
         </Card>
@@ -143,16 +130,12 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('bloodType')}</span>
+              <span>{t('bloodType')}</span>
               <span className="font-bold">{sampleUser.bloodType}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('allergies')}</span>
+              <span>{t('allergies')}</span>
               <span className="font-medium text-right">{sampleUser.allergies.join(', ')}</span>
-            </div>
-             <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('conditions')}</span>
-              <span className="font-medium">{sampleUser.conditions.join(', ')}</span>
             </div>
           </CardContent>
         </Card>
@@ -163,24 +146,18 @@ export default function DashboardPage() {
             <FileText className="h-5 w-5 text-primary" />
             <span>{t('recentActivity')}</span>
           </CardTitle>
-          <CardDescription>
-            {t('latestRecordsDescription')}
-          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
           {sampleMedicalRecords.slice(0, 3).map((record) => (
-            <div key={record.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 text-sm">
-              <div className="flex items-center justify-center rounded-full bg-muted h-10 w-10">
+            <div key={record.id} className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-3">
                 <FileText className="h-5 w-5 text-muted-foreground" />
+                <div>
+                  <div className="font-medium">{record.title}</div>
+                  <div className="text-xs text-muted-foreground">{record.hospital}</div>
+                </div>
               </div>
-              <div>
-                <div className="font-medium">{record.title}</div>
-                <div className="text-xs text-muted-foreground">{record.hospital}</div>
-              </div>
-              <div className="text-right">
-                <div className="font-medium">{record.date}</div>
-                 <Badge variant="outline">{record.type}</Badge>
-              </div>
+              <Badge variant="outline">{record.date}</Badge>
             </div>
           ))}
         </CardContent>
