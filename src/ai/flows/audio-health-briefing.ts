@@ -1,46 +1,33 @@
-
 'use server';
 
 /**
  * @fileOverview Generates a personalized audio health briefing for the user.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'zod';
+import { ai } from '@/ai/genkit';
+import { z } from 'zod';
 import wav from 'wav';
-import {googleAI} from '@genkit-ai/google-genai';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const AudioHealthBriefingInputSchema = z.object({
   userName: z.string().describe('The name of the user.'),
   location: z.string().describe('The current location of the user.'),
-  recentActivity: z
-    .string()
-    .describe('A brief summary of recent health activity.'),
+  recentActivity: z.string().describe('A brief summary of recent health activity.'),
 });
-export type AudioHealthBriefingInput = z.infer<
-  typeof AudioHealthBriefingInputSchema
->;
+export type AudioHealthBriefingInput = z.infer<typeof AudioHealthBriefingInputSchema>;
 
 const AudioHealthBriefingOutputSchema = z.object({
-  audioDataUri: z
-    .string()
-    .describe(
-      "The generated audio as a data URI in WAV format."
-    ),
+  audioDataUri: z.string().describe("The generated audio as a data URI in WAV format."),
 });
-export type AudioHealthBriefingOutput = z.infer<
-  typeof AudioHealthBriefingOutputSchema
->;
+export type AudioHealthBriefingOutput = z.infer<typeof AudioHealthBriefingOutputSchema>;
 
-export async function getAudioHealthBriefing(
-  input: AudioHealthBriefingInput
-): Promise<AudioHealthBriefingOutput> {
+export async function getAudioHealthBriefing(input: AudioHealthBriefingInput): Promise<AudioHealthBriefingOutput> {
   return audioHealthBriefingFlow(input);
 }
 
 const textGenerationPrompt = ai.definePrompt({
   name: 'healthBriefingTextPrompt',
-  input: {schema: AudioHealthBriefingInputSchema},
+  input: { schema: AudioHealthBriefingInputSchema },
   prompt: `You are a friendly and encouraging health assistant. Generate a short, personalized morning health briefing for the user.
   
   Keep it concise, under 50 words.
@@ -58,16 +45,16 @@ const audioHealthBriefingFlow = ai.defineFlow(
     inputSchema: AudioHealthBriefingInputSchema,
     outputSchema: AudioHealthBriefingOutputSchema,
   },
-  async input => {
-    const {text: script} = await textGenerationPrompt(input);
+  async (input) => {
+    const { text: script } = await textGenerationPrompt(input);
 
-    const {media} = await ai.generate({
+    const { media } = await ai.generate({
       model: googleAI.model('gemini-2.5-flash-preview-tts'),
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {
           voiceConfig: {
-            prebuiltVoiceConfig: {voiceName: 'Algenib'},
+            prebuiltVoiceConfig: { voiceName: 'Algenib' },
           },
         },
       },
@@ -105,7 +92,7 @@ async function toWav(
 
     const bufs: Buffer[] = [];
     writer.on('error', reject);
-    writer.on('data', d => {
+    writer.on('data', (d) => {
       bufs.push(d);
     });
     writer.on('end', () => {

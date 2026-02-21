@@ -24,10 +24,10 @@ export default function DashboardPage() {
 
   useEffect(() => {
     toast({
-      variant: 'destructive',
+      variant: 'default',
       title: 'Security Alert',
       description: 'New login detected from Kochi, Kerala.',
-      action: <Button variant="secondary">Verify</Button>,
+      action: <Button variant="secondary" size="sm">Verify</Button>,
     });
   }, [toast]);
 
@@ -66,13 +66,15 @@ export default function DashboardPage() {
               <CarouselContent>
                 {dashboardHeroImages.map((img) => (
                   <CarouselItem key={img.id}>
-                    <Image
-                      alt={img.description}
-                      className="rounded-lg aspect-video object-cover"
-                      height="400"
-                      src={img.imageUrl}
-                      width={800}
-                    />
+                    <div className="relative aspect-video">
+                      <Image
+                        alt={img.description}
+                        className="rounded-lg object-cover"
+                        fill
+                        src={img.imageUrl}
+                        data-ai-hint={img.imageHint}
+                      />
+                    </div>
                   </CarouselItem>
                 ))}
               </CarouselContent>
