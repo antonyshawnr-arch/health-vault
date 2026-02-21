@@ -1,6 +1,7 @@
+
 'use client';
 
-import { ArrowRight, FileText, Heart, Phone, Play, Loader2, Headphones } from 'lucide-react';
+import { ArrowRight, FileText, Heart, Phone, Play, Loader2, Headphones, Activity } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
@@ -126,7 +127,7 @@ export default function DashboardPage() {
       <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Heart className="h-5 w-5 text-primary" />
+              <Activity className="h-5 w-5 text-primary" />
               <span>{t('vitals')}</span>
             </CardTitle>
           </CardHeader>
