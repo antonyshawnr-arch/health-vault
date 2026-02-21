@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -14,7 +13,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 
-
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,7 +24,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { sampleUser } from '@/lib/data';
-
 import { placeholderImages } from '@/lib/placeholder-images';
 import { HealthVaultLogo } from './health-vault-logo';
 import { useTranslation } from '@/hooks/use-translation';
@@ -56,7 +53,6 @@ export function AppHeader() {
   const pageTitle = getPageTitle(pathname, t);
   const { setTheme, theme } = useTheme()
   const userAvatar = placeholderImages.find(p => p.id === 'user-avatar');
-
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">

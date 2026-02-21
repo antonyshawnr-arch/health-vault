@@ -2,10 +2,6 @@
 
 /**
  * @fileOverview A personalized health tips AI agent for migrant users.
- *
- * - getPersonalizedHealthTips - A function that generates personalized health tips.
- * - PersonalizedHealthTipsInput - The input type for the getPersonalizedHealthTips function.
- * - PersonalizedHealthTipsOutput - The return type for the getPersonalizedHealthTips function.
  */
 
 import {ai} from '@/ai/genkit';
@@ -14,13 +10,13 @@ import {z} from 'zod';
 const PersonalizedHealthTipsInputSchema = z.object({
   medicalHistory: z
     .string()
-    .describe('The medical history of the user, including past diagnoses, treatments, and medications.'),
+    .describe('The medical history of the user.'),
   currentHealthData: z
     .string()
-    .describe('The current health data of the user, including vital signs, lab results, and symptoms.'),
+    .describe('The current health data of the user.'),
   location: z
     .string()
-    .describe('The current location of the user, including city, state, and country.'),
+    .describe('The current location of the user.'),
 });
 export type PersonalizedHealthTipsInput = z.infer<typeof PersonalizedHealthTipsInputSchema>;
 
@@ -47,9 +43,9 @@ const prompt = ai.definePrompt({
   Current Health Data: {{{currentHealthData}}}
   Location: {{{location}}}
 
-  Provide a list of actionable and relevant health tips that the user can follow to improve their health and well-being in their new environment. Consider local health risks (like regional infectious diseases), common migrant health issues (nutrition, transition stress), and cultural factors.
+  Provide a list of actionable and relevant health tips that the user can follow to improve their health and well-being. Consider local health risks and common migrant health issues.
 
-  Format the tips as a list of strings. Keep them practical and supportive.`,
+  Format the tips as a list of strings.`,
 });
 
 const personalizedHealthTipsFlow = ai.defineFlow(

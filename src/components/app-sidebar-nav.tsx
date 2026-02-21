@@ -1,4 +1,3 @@
-
 'use client';
 
 import { LayoutDashboard, FileText, Stethoscope, Lightbulb, ClipboardCheck, Siren, HandHeart, CreditCard, User, Settings } from 'lucide-react';

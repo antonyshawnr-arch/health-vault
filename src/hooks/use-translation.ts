@@ -27,5 +27,5 @@ export const useTranslation = () => {
     return replacePlaceholders(translation, replacements || {});
   };
 
-  return { t, setLanguage };
+  return { t, setLanguage, language: context.language };
 };
