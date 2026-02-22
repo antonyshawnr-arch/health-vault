@@ -11,17 +11,18 @@ Health Vault (CareCloud Passport) is an intelligent software solution designed t
 
 ## Key Features
 - **Unified Health Dashboard:** A single source of truth for vitals, conditions, and records.
-- **One-Tap Emergency View:** High-visibility critical data for first responders.
+- **One-Tap Emergency View:** High-visibility critical data for first responders (accessible pre-login).
 - **AI Migrant Care Assistant:** Providing clinicians with cultural and epidemiological insights for migrant patients.
-- **Personalized AI Wellness:** Proactive health tips and daily audio briefings.
+- **Personalized AI Wellness:** Proactive health tips and daily audio briefings (AI TTS).
 - **Full Multilingual Support:** Localized in English, Malayalam, and Tamil.
+- **Face Lock Simulation:** Biometric-ready authentication flow.
 
-## Technical Approach
-Health Vault is built on a modern, high-performance stack:
-- **Framework:** Next.js 15 with React Server Components.
-- **UI/UX:** ShadCN UI & Tailwind CSS.
-- **AI Intelligence:** Powered by Google's Gemini Models via Genkit.
-- **Backend:** Serverless architecture with Firebase App Hosting.
+## Technical Stack
+- **Languages:** TypeScript, CSS (Tailwind)
+- **Framework:** Next.js 15 (App Router)
+- **UI/UX:** ShadCN UI & Tailwind CSS
+- **AI Intelligence:** Powered by Google's Gemini Models via Genkit
+- **Infrastructure:** Firebase App Hosting
 
 ---
 
