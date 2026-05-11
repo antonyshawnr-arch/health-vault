@@ -18,13 +18,15 @@ Health Vault (CareCloud Passport) is an intelligent software solution designed t
 - **Face Lock Simulation:** Biometric-ready authentication flow.
 
 ## Technical Stack
-- **Languages:** TypeScript, CSS (Tailwind)
 - **Framework:** Next.js 15 (App Router)
-- **UI/UX:** ShadCN UI & Tailwind CSS
-- **AI Intelligence:** Powered by Google's Gemini Models via Genkit
-- **Infrastructure:** Firebase App Hosting
+- **Styling:** Tailwind CSS & ShadCN UI
+- **AI:** Google Gemini via Genkit
+- **Backend:** Firebase App Hosting
 
 ---
+
+## Collaboration & Team Access
+If you are working with a team, please refer to the [Collaboration Guide](docs/collaboration_guide.md) for instructions on setting up a shared GitHub repository.
 
 ## Local Development Setup
 
