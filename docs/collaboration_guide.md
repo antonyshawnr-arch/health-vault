@@ -1,19 +1,19 @@
 # Team Collaboration Guide: Health Vault
 
-To work on this project with your teammates, follow these steps to set up a shared repository.
+To work on this project with your teammates, follow these steps to set up a shared repository on GitHub.
 
 ## 1. Export the Project
-Download the current project files from Firebase Studio as a ZIP file and extract them to your local computer.
+Download the current project files from this IDE as a ZIP file and extract them to a folder on your local computer.
 
 ## 2. Set Up a GitHub Repository
-1.  **Create a Repo:** Go to [GitHub](https://github.com) and create a new private or public repository named `health-vault-carecloud`.
-2.  **Initialize Git:** Open your terminal in the extracted project folder and run:
+1.  **Create a Repo:** Go to [GitHub](https://github.com) and create a new repository named `health-vault-carecloud`. Keep it private if you want to protect your code.
+2.  **Initialize Git:** Open your terminal (or Command Prompt) inside the project folder and run:
     ```bash
     git init
     git add .
     git commit -m "Initial commit: Health Vault MVP"
     ```
-3.  **Push to GitHub:**
+3.  **Push to GitHub:** Copy the URL of your new GitHub repository and run:
     ```bash
     git remote add origin https://github.com/YOUR_USERNAME/health-vault-carecloud.git
     git branch -M main
